@@ -6,7 +6,15 @@
 <title>Послание от древних богов</title>
 <meta name="claude:search" content="Пошаговый конструктор новогодних поздравлений от древнеегипетских богов в стиле росписей гробниц: интро, выбор бога, от кого, кому, пожелание, печать. Получатель ломает глиняную печать, иероглифы прорисовываются под звуки арфы, систра и флейты, появляется бог на стеле и поздравление на папирусе с именем в картуше. Плоские минеральные пигменты, звёздный потолок гробницы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;600;700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="fonts/hiero.woff2" crossorigin>
+<style>
+@font-face{font-family:"EgH";src:url(fonts/hiero.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Cormorant";font-weight:500;src:url(fonts/cg-cyrillic-500.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";font-weight:500;src:url(fonts/cg-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant";font-weight:600;src:url(fonts/cg-cyrillic-600.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";font-weight:600;src:url(fonts/cg-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <link rel="preload" as="image" href="img/gold/bg-tall.webp">
 <style>
 :root{color-scheme:dark;--acc:#d9a441;--dk:#3a2c14;--deep:#141a2c;--ink:#1d1812;--cream:#efe3c8;--plaster:#e6d7b4;--mut:#b9b29c;--red:#a9452f;--blue:#3f5f96;--green:#5f8a68}
@@ -14,11 +22,11 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--deep);color:var(--cream);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:.005em;margin:0}
 button{font:inherit;cursor:pointer;color:inherit}
 img{max-width:100%;display:block}
 button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--cream);outline-offset:3px}
-.hg{font-family:"Noto Sans Egyptian Hieroglyphs",serif}
+.hg{font-family:EgH,serif}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 .bgf{position:fixed;inset:0;z-index:0;background:linear-gradient(rgba(14,18,32,.55),rgba(14,18,32,.55)),url(img/tomb/bg.webp) center bottom/cover no-repeat,var(--deep)}
 [data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 40%,rgba(4,7,22,.35),rgba(2,3,12,.9) 75%),url(img/gold/bg.webp) center bottom/cover no-repeat,#04071a}
@@ -118,13 +126,13 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 .gc[aria-pressed=true]{opacity:1;transform:scale(1.03) translateY(-4px);border-color:var(--acc)}
 .arr{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:6px;border:2px solid var(--acc);background:var(--deep);color:var(--acc);font-size:22px;z-index:2}
 .arr.l{left:max(2vw,8px)}.arr.r{right:max(2vw,8px)}
-.gname{font-family:Forum,serif;font-size:clamp(34px,6vw,48px);color:var(--plaster);margin-top:4px}
+.gname{font-family:Cormorant,Georgia,serif;font-size:clamp(34px,6vw,48px);color:var(--plaster);margin-top:4px}
 .gdom{color:var(--acc);margin:2px 0 0}
 .who{margin-bottom:14px}
 .who img{width:76px;height:94px;margin:auto;border-radius:50% 50% 3px 3px/22% 22% 3px 3px;object-fit:cover;object-position:50% 15%;border:3px solid var(--acc)}
 .one{max-width:460px;margin:28px auto 0}
 input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px;border:2px solid #4a4f66;background:var(--deep);color:var(--cream);min-height:52px;width:100%}
-.one input{text-align:center;font-family:Forum,serif;font-size:30px;min-height:68px}
+.one input{text-align:center;font-family:Cormorant,Georgia,serif;font-size:30px;min-height:68px}
 .one input:focus{border-color:var(--acc);outline:none}
 .bigc{margin:30px auto 6px;min-height:96px;display:grid;place-items:center}
 .bc{display:inline-flex;gap:3px;align-items:center;padding:10px 34px 10px 24px;border:3px solid var(--acc);border-radius:999px;position:relative;font-size:44px;line-height:1.2;color:var(--acc);background:var(--deep)}
@@ -250,7 +258,7 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
 .cart span{display:inline-block;opacity:0;transform:scale(.3);transition:opacity .4s var(--d,0s),transform .5s cubic-bezier(.3,1.5,.5,1) var(--d,0s)}
 .go .cart span{opacity:1;transform:none}
 .cartw small{display:block;font-size:13px;color:#6b4a22;margin-top:6px}
-.sig{margin:16px 0 0;font-family:Forum,serif;font-size:23px}
+.sig{margin:16px 0 0;font-family:Cormorant,Georgia,serif;font-size:23px}
 .cta{margin-top:24px;min-height:54px;padding:0 26px;border:0;border-radius:6px;background:var(--acc);color:var(--ink);font-weight:700;font-size:17px}
 .rv{opacity:0;transform:translateY(12px);transition:opacity 1s ease var(--d,0s),transform 1s ease var(--d,0s)}
 .go .rv{opacity:1;transform:none}
@@ -333,7 +341,7 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 </style>
 <style>
 /* ===== Египетский интерфейс ===== */
-.intro h2,.intro .sub,.pane>h2,.pane>.sub,#sealed .k,#sealed .f{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+.intro h2,.intro .sub,.pane>h2,.pane>.sub,#sealed .k,#sealed .f,.gname,.gdom{text-shadow:0 1px 10px rgba(0,0,0,.6)!important}
 .prog li{transform:none!important;border:0!important;padding:0!important;border-radius:0!important;width:12px!important;height:20px!important;background:rgba(255,255,255,.22)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201C6.8%201%204.3%205%204.3%209.6c0%203.7%202.2%206.8%204.6%208.9H1.5v4.2H10V39h4V22.7h8.5v-4.2h-7.4c2.4-2.1%204.6-5.2%204.6-8.9C19.7%205%2017.2%201%2012%201zm0%204.3c2.4%200%203.4%202.1%203.4%204.4%200%203-1.9%205.6-3.4%207.1-1.5-1.5-3.4-4.1-3.4-7.1%200-2.3%201-4.4%203.4-4.4z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201C6.8%201%204.3%205%204.3%209.6c0%203.7%202.2%206.8%204.6%208.9H1.5v4.2H10V39h4V22.7h8.5v-4.2h-7.4c2.4-2.1%204.6-5.2%204.6-8.9C19.7%205%2017.2%201%2012%201zm0%204.3c2.4%200%203.4%202.1%203.4%204.4%200%203-1.9%205.6-3.4%207.1-1.5-1.5-3.4-4.1-3.4-7.1%200-2.3%201-4.4%203.4-4.4z%22/%3E%3C/svg%3E") center/contain no-repeat;}
 .prog li span,.prog li::before{display:none!important}
 .prog li.done{background:color-mix(in srgb,var(--acc) 60%,#000)!important}
@@ -356,7 +364,7 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
    3) скругления: кнопки и поля — пилюля, карточки — 18px, портрет — арка */
 :root{--glow:0 0 22px color-mix(in srgb,var(--acc) 38%,transparent),0 0 2px color-mix(in srgb,var(--acc) 50%,transparent)}
 /* кнопки: сдержанные, без декора */
-.next,.cta,.sm,.back,.hint{border-radius:999px!important;font-family:Forum,Georgia,serif!important;font-weight:400!important;font-size:19px!important;letter-spacing:.02em;animation:none!important;transition:background .25s,box-shadow .25s,border-color .25s,color .25s}
+.next,.cta,.sm,.back,.hint{border-radius:999px!important;font-family:Cormorant,Georgia,serif!important;font-weight:600!important;font-size:20px!important;letter-spacing:.02em;animation:none!important;transition:background .25s,box-shadow .25s,border-color .25s,color .25s}
 .next,.cta,.sm.g,.hint{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 92%,#fff),var(--acc))!important;color:#1a1207!important;border:1px solid color-mix(in srgb,var(--acc) 70%,#000)!important;box-shadow:var(--glow)!important}
 .back,.sm:not(.g),.arr,.sty,.snd{box-shadow:none!important}
 .next:disabled{box-shadow:none!important}
@@ -387,6 +395,21 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 .speech{border:1px solid var(--acc)!important;border-image:none!important;border-radius:18px!important;box-shadow:var(--glow)!important;background:#efe3c3!important}
 .lrow input{border-radius:999px!important}
 .flash{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,transparent),transparent 65%)!important}
+</style>
+<style>
+/* надпись иероглифами: один чистый слой золота, одна тень */
+.spellh,.glyphs{display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap;font-family:EgH,serif;line-height:1.1}
+.spellh{font-size:min(104px,calc(86vw / var(--n) * 1.25));color:#f3d27a;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 55%,transparent))}
+.q{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;height:1.05em;margin:0 .04em;vertical-align:bottom}
+.q>span{display:block;line-height:1}
+.q.r2>span{font-size:.56em;line-height:.92}
+.q.r3>span{font-size:.4em;line-height:.9}
+.spellh .q{clip-path:inset(100% 0 0 0);opacity:0;transition:clip-path .9s cubic-bezier(.4,.1,.3,1) var(--d,0s),opacity .3s var(--d,0s)}
+.go .spellh .q{clip-path:inset(-10% -10% -10% -10%);opacity:1}
+.sep{display:inline-block;width:.35em}
+.spellt{font-family:Cormorant,Georgia,serif!important;font-size:22px!important;letter-spacing:.06em;color:color-mix(in srgb,var(--acc) 80%,#fff)!important}
+.glyphs{font-size:min(46px,calc(70vw / var(--n) * 1.15));color:#1f3a8a;height:auto!important;margin:8px auto 4px}
+
 </style>
 <script>
 {
@@ -428,10 +451,11 @@ const G=[
 ['Анубис провожает твой старый год и уносит с собой всё тяжёлое.','B'],
 ['Анубис хранит твой путь: пусть каждая дорога нового года ведёт к хорошему.','A']]}
 ];
+const NM=[['𓂋/𓂝 𓇳','rꜥ'],['𓉡','ḥwt-ḥr'],['𓃀/𓋴 𓀭','bs'],['𓅝','ḏḥwtj'],['𓊨/𓏏 𓁐','ꜣst'],['𓂋/𓈖/𓈖 𓅱 𓏏/𓏏 𓆗','rnnwtt'],['𓇋 𓈖/𓊪 𓅱 𓃣','jnpw']];
 const F={
-A:{g:['ankh','wedja','seneb'],tr:'ꜥnḫ wḏꜣ snb',ru:'Жизнь, процветание, здоровье!'},
-B:{g:['wp','rnpt','nfr','t'],tr:'wpt rnpt nfrt',ru:'Доброго открытия года!'},
-C:{g:['rnpt','nfr','t'],tr:'rnpt nfrt',ru:'Прекрасного года!'}
+A:{h:'𓋹 𓍑 𓋴',g:['ankh','wedja','seneb'],tr:'ꜥnḫ wḏꜣ snb',ru:'Жизнь, процветание, здоровье!'},
+B:{h:'𓄋/𓏏 𓆳 𓏏/𓇳 𓄤 𓂋/𓏏',g:['wp','rnpt','nfr','t'],tr:'wpt rnpt nfrt',ru:'Доброго открытия года!'},
+C:{h:'𓆳 𓏏/𓇳 𓄤 𓂋/𓏏',g:['rnpt','nfr','t'],tr:'rnpt nfrt',ru:'Прекрасного года!'}
 };
 const GL={
 ankh:{w:60,p:[['M30 42C12 36 12 4 30 4C48 4 48 36 30 42Z',0],['M8 48H52',0],['M30 46V96',0]]},
@@ -443,6 +467,10 @@ nfr:{w:50,p:[['M25 96C8 92 8 62 25 56C42 62 42 92 25 96Z',1],['M25 56V6',0],['M1
 t:{w:46,p:[['M5 96C5 74 41 74 41 96Z',1]]}
 };
 const glyphSVG=(keys,cls,glow)=>{let x=0;const parts=keys.map(k=>{const g=GL[k];const s=`<g transform="translate(${x} 0)">${g.p.map(([d,f])=>(glow?`<path class="gl" pathLength="1" d="${d}"/>`:'')+`<path class="${f?'gf':'gs'}" pathLength="1" d="${d}"/>`).join('')}</g>`;x+=g.w+14;return s}).join('');return `<svg class="${cls}" viewBox="-8 -4 ${x} 108" aria-hidden="true">${parts}</svg>`};
+const quads=t=>t.split(' ').map(q=>{const r=q.split('/');return `<span class="q r${r.length}">${r.map(x=>`<span>${x}</span>`).join('')}</span>`}).join('');
+const inscr=(d,cls)=>{const n=NM[d.g],f=F[G[d.g].w[d.w][1]];return `<div class="${cls}" style="--n:${n[0].split(' ').length+f.h.split(' ').length+.4}">${quads(n[0])}<i class="sep"></i>${quads(f.h)}</div>`};
+const inscrTr=d=>NM[d.g][1]+' · '+F[G[d.g].w[d.w][1]].tr;
+const inscrRu=d=>`${G[d.g].n}: «${F[G[d.g].w[d.w][1]].ru.replace(/!$/,'')}»`;
 const M={а:'𓄿',б:'𓃀',в:'𓆑',г:'𓎼',д:'𓂧',е:'𓇋',ё:'𓇋𓅱',ж:'𓆓',з:'𓊃',и:'𓇋',й:'𓇌',к:'𓎡',л:'𓃭',м:'𓅓',н:'𓈖',о:'𓅱',п:'𓊪',р:'𓂋',с:'𓋴',т:'𓏏',у:'𓅱',ф:'𓆑',х:'𓐍',ц:'𓏏𓋴',ч:'𓍿',ш:'𓈙',щ:'𓈙',ы:'𓇌',э:'𓇋',ю:'𓇌𓅱',я:'𓇌𓄿',
 a:'𓄿',b:'𓃀',c:'𓎡',d:'𓂧',e:'𓇋',f:'𓆑',g:'𓎼',h:'𓉔',i:'𓇋',j:'𓆓',k:'𓎡',l:'𓃭',m:'𓅓',n:'𓈖',o:'𓅱',p:'𓊪',q:'𓈎',r:'𓂋',s:'𓋴',t:'𓏏',u:'𓅱',v:'𓆑',w:'𓅱',x:'𓎡𓋴',y:'𓇌',z:'𓊃'};
 const nameGlyphs=n=>{const a=[...String(n).toLowerCase()].flatMap(c=>[...(M[c]||'')]).slice(0,10);return a.length?a:['𓋹']};
@@ -594,17 +622,17 @@ const revealHTML=d=>{const g=G[d.g],wi=g.w[d.w],f=F[wi[1]];return `<div class="r
 <div class="portrait" id="por"><img src="${P}${g.id}.webp" alt="${esc(g.n)}"></div>
 <div class="speech">
 <p class="wh rv">${esc(g.n)} передаёт послание</p>
-<div class="rv">${glyphSVG(f.g,'glyphs')}</div>
-<p class="tr rv">${f.tr}</p>
-<p class="tru rv">«${f.ru}»</p>
+<div class="rv">${inscr(d,'glyphs')}</div>
+<p class="tr rv">${inscrTr(d)}</p>
+<p class="tru rv">${esc(inscrRu(d))}</p>
 <h2 class="rv">${esc(d.to||'Друг')}, с Новым годом!</h2>
 <p class="wish rv">${esc(wi[0])}</p>
 ${d.cart?`<div class="cartw rv"><div class="cart hg">${nameGlyphs(d.to).map(c=>`<span>${c}</span>`).join('')}</div><small>Твоё имя, записанное иероглифами</small></div>`:''}
 <p class="sig rv">С любовью, ${esc(d.from||'друг')}</p>
 </div><button class="cta rv" id="mine">Хочу так же поздравить своих</button></div>`};
-const stagger=(root,t0)=>{let t=t0;root.querySelectorAll('.rv,.cart span,.spellg path').forEach(el=>{el.style.setProperty('--d',t.toFixed(2)+'s');t+=el.matches('.gl')?0:el.matches('path')?.32:el.matches('span')?.15:.42});return t};
-const penSparks=svg=>{const t0=performance.now();const ts=[...svg.querySelectorAll('.gs,.gf')].map(p=>({p,L:p.getTotalLength(),s:t0+parseFloat(p.style.getPropertyValue('--d'))*1000}));const end=Math.max(...ts.map(k=>k.s))+800;
-  const loop=t=>{for(const k of ts){const q=(t-k.s)/700;if(q>=0&&q<=1){const pt=k.p.getPointAtLength(k.L*q),m=k.p.getScreenCTM();if(m){const X=m.a*pt.x+m.c*pt.y+m.e,Y=m.b*pt.x+m.d*pt.y+m.f;fx.spark(X,Y);fx.spark(X,Y)}}}if(t<end)requestAnimationFrame(loop)};requestAnimationFrame(loop)};
+const stagger=(root,t0)=>{let t=t0;root.querySelectorAll('.rv,.cart span,.spellh .q').forEach(el=>{el.style.setProperty('--d',t.toFixed(2)+'s');t+=el.matches('.q')?.5:el.matches('span')?.15:.42});return t};
+const penSparks=box=>{const t0=performance.now();const ts=[...box.querySelectorAll('.q')].map(e=>({e,s:t0+parseFloat(e.style.getPropertyValue('--d'))*1000}));const end=Math.max(...ts.map(k=>k.s))+1000;
+  const loop=t=>{for(const k of ts){const q=(t-k.s)/900;if(q>=0&&q<=1){const r=k.e.getBoundingClientRect(),y=r.bottom-(r.height*.92)*q;fx.spark(r.left+r.width*(.2+Math.random()*.6),y);if(Math.random()<.5)fx.spark(r.left+r.width*Math.random(),y)}}if(t<end)requestAnimationFrame(loop)};requestAnimationFrame(loop)};
 
 let D=null,busy=false;
 const showCard=d=>{D=d;busy=false;theme(d.g);$('make').hidden=true;$('card').hidden=false;$('snd').hidden=false;$('sealed').hidden=false;$('spell').hidden=true;$('rev').hidden=true;$('seal').classList.remove('crack');$('sfrom').textContent=`Отправитель: ${d.from||'друг'} · по поручению ${G[d.g].gen}`;fx.flies(ST==='gold'?55:22);const im=new Image();im.src=`${P}${G[d.g].id}.webp`};
@@ -613,10 +641,10 @@ $('seal').addEventListener('click',async()=>{
   snd.seal(D.g);$('seal').classList.add('crack');{const[cx,cy]=ctr($('seal'));fx.burst(cx,cy,70,7)}
   await wait(700);flash();
   $('sealed').hidden=true;const sp=$('spell');sp.classList.remove('go','out');sp.hidden=false;
-  $('spellg').innerHTML=glyphSVG(f.g,'spellg',true);$('spellt').textContent=f.tr;
+  $('spellg').innerHTML=inscr(D,'spellh');$('spellt').textContent=inscrTr(D);
   const T=stagger(sp,.3);snd.spell(D.g,T+1);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{sp.classList.add('go');penSparks(sp.querySelector('svg'))}));
-  await wait((T+1.3)*1000);sp.classList.add('out');{const[cx,cy]=ctr(sp.querySelector('svg'));fx.burst(cx,cy,50,5)}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{sp.classList.add('go');penSparks(sp.querySelector('.spellh'))}));
+  await wait((T+1.3)*1000);sp.classList.add('out');{const[cx,cy]=ctr(sp.querySelector('.spellh'));fx.burst(cx,cy,50,5)}
   await wait(700);flash();snd.reveal(D.g);
   sp.hidden=true;const r=$('rev');r.classList.remove('go');r.innerHTML=revealHTML(D);stagger(r,1.5);r.hidden=false;$('card').scrollTop=0;
   requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('go')));
