@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Послание от древних богов</title>
 <meta name="claude:search" content="Пошаговый конструктор новогодних поздравлений от древнеегипетских богов в стиле росписей гробниц: интро, выбор бога, от кого, кому, пожелание, печать. Получатель ломает глиняную печать, иероглифы прорисовываются под звуки арфы, систра и флейты, появляется бог на стеле и поздравление на папирусе с именем в картуше. Плоские минеральные пигменты, звёздный потолок гробницы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,8 +27,56 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 [data-style=gold] .gc[aria-pressed=true]{box-shadow:0 0 50px color-mix(in srgb,var(--acc) 35%,transparent)}
 [data-style=gold] .who img{border-radius:50%;width:84px;height:84px}
 [data-style=gold] #spell{background:radial-gradient(circle,color-mix(in srgb,var(--dk) 70%,#000),#020309 75%)}
-.sty{position:fixed;left:14px;top:14px;z-index:9;min-height:44px;padding:0 14px;border-radius:6px;border:2px dashed #8d8a7c;background:var(--deep);color:#cfc8b2;font-size:14px;font-weight:600}
-@media(max-width:600px){#make .mh{padding-top:68px}}
+.sty{min-height:44px;padding:0 12px;border-radius:6px;border:2px dashed #8d8a7c;background:rgba(10,14,28,.75);color:#cfc8b2;font-size:13px;font-weight:600}
+/* --- телефон --- */
+.mh{padding-right:max(130px,5vw)}
+#card .stage{padding-top:max(70px,calc(env(safe-area-inset-top) + 60px))}
+.panes{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:600px){
+ .mh{padding:max(14px,env(safe-area-inset-top)) 130px 0 16px;min-height:64px}
+ .mh h1{display:none}
+ .prog{gap:5px}.prog li{padding:0;width:12px;height:12px;border:0;background:#3a3f55;border-radius:2px;transform:rotate(45deg)}.prog li::before,.prog li span,.prog li.on span{display:none!important}.prog li.on{background:var(--acc);width:14px;height:14px}.prog li.done{background:color-mix(in srgb,var(--acc) 55%,#3a3f55)}
+ .mh{align-items:center}
+ .panes{justify-content:flex-start;padding-top:18px}
+ .pane>h2{font-size:clamp(28px,8vw,36px)}
+ .pane>.sub{font-size:15px;margin-top:8px}
+ .intro{padding-top:6vh}.intro h2{font-size:clamp(32px,9vw,42px)}.intro .sub{font-size:16px}
+ .eye{width:92px;margin-bottom:18px}
+ .carw{margin-top:10px}
+ .car{padding-top:14px;padding-bottom:16px}
+ .gname{font-size:32px}
+ .who{margin-bottom:10px}.who img{width:58px;height:72px}
+ .one{margin-top:20px}.one input{font-size:26px;min-height:60px}
+ .bigc{margin-top:18px;min-height:80px}.bc{font-size:34px}
+ .prem{margin-top:14px;font-size:15px}
+ .wishes{margin-top:16px;gap:8px}.wc{font-size:16px;padding:14px 16px}
+ .sbox{width:min(300px,80vw)}
+ .done-t{font-size:32px}
+ .nav{padding-top:10px}
+ .back,.next{min-height:50px}
+}
+.gc{width:min(62vw,230px)}
+@media(max-height:900px){.gc{width:min(62vw,196px)!important}.car{padding-left:calc(50% - min(31vw,98px))!important;padding-right:calc(50% - min(31vw,98px))!important}}
+@media(max-height:720px){.gc{width:min(62vw,150px)!important}.car{padding-left:calc(50% - min(31vw,75px))!important;padding-right:calc(50% - min(31vw,75px))!important}}
+@media(max-width:600px){.pane[data-s="1"] .sub{display:none}.gname{font-size:28px;margin-top:0}.gdom{font-size:14px}}
+.car{padding-left:calc(50% - min(31vw,115px,max(70px,calc((100svh - 600px)*.425))));padding-right:calc(50% - min(31vw,115px,max(70px,calc((100svh - 600px)*.425))))}
+.portrait{width:min(380px,80vw,max(220px,calc(58svh*.8))) !important}
+/* --- «Мистика»: свечение и блеск --- */
+[data-style=gold] .portrait{position:relative}
+[data-style=gold] .portrait::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,236,190,.3) 50%,transparent 58%);transform:translateX(-70%);animation:sheen 5s ease-in-out 2.6s infinite;pointer-events:none}
+@keyframes sheen{0%{transform:translateX(-70%)}45%,100%{transform:translateX(70%)}}
+[data-style=gold] .next.big{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 15%,transparent),0 6px 40px color-mix(in srgb,var(--acc) 55%,transparent)}}
+[data-style=gold] .eye{border-radius:50%;box-shadow:0 0 50px 8px color-mix(in srgb,var(--acc) 40%,transparent)}
+[data-style=gold] .seal img{border-radius:50%;box-shadow:0 0 40px 6px rgba(255,170,80,.35)}
+[data-style=gold] .flash{background:radial-gradient(circle,#fff6d8 0%,color-mix(in srgb,var(--acc) 80%,transparent) 30%,transparent 70%)}
+[data-style=gold] .flash.on{animation:flashg 1s ease-out}
+@keyframes flashg{15%{opacity:.9}100%{opacity:0}}
+[data-style=gold] .spellg .gl{stroke-opacity:.45;stroke-width:15}
+[data-style=gold] .spellg .gs,[data-style=gold] .spellg .gf{stroke:#fff3c8;fill:#ffd66b}
+[data-style=gold] .hint{box-shadow:0 0 30px color-mix(in srgb,var(--acc) 50%,transparent)}
+[data-style=gold] .bc{box-shadow:0 0 30px color-mix(in srgb,var(--acc) 35%,transparent)}
+[data-style=gold] .wc[aria-pressed=true]{box-shadow:0 0 30px color-mix(in srgb,var(--acc) 30%,transparent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -206,21 +254,24 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
 .cta{margin-top:24px;min-height:54px;padding:0 26px;border:0;border-radius:6px;background:var(--acc);color:var(--ink);font-weight:700;font-size:17px}
 .rv{opacity:0;transform:translateY(12px);transition:opacity 1s ease var(--d,0s),transform 1s ease var(--d,0s)}
 .go .rv{opacity:1;transform:none}
-.snd{position:fixed;right:14px;top:14px;z-index:9;min-height:44px;padding:0 14px;border-radius:6px;border:2px solid var(--acc);background:var(--deep);color:var(--acc);font-size:14px;font-weight:600}
+.tools{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:9;display:flex;gap:6px}
+.snd{width:44px;height:44px;display:grid;place-items:center;border-radius:6px;border:2px solid var(--acc);background:rgba(10,14,28,.75);color:var(--acc);padding:0}
+.snd[aria-pressed=false] .w{display:none}
+.snd[aria-pressed=false]{opacity:.6}
 </style>
 <section id="card" hidden>
   <div class="stage" id="sealed">
     <h2 class="k">Вам пришло послание из Древнего Египта</h2>
     <p class="f" id="sfrom"></p>
     <div class="scrollw"><img class="a-scroll" alt="Свиток папируса"><button class="seal" id="seal" aria-label="Сломать печать"><img class="a-seal" alt=""></button></div>
-    <p class="hint">Сломайте печать. Включите звук</p>
+    <p class="hint">Сломайте печать</p>
+    <p class="f">Лучше со звуком</p>
   </div>
   <div class="stage" id="spell" hidden><div class="spellw"><div id="spellg"></div><p class="spellt" id="spellt"></p></div></div>
   <div class="stage" id="rev" hidden></div>
 </section>
 <div class="flash" id="flash"></div>
-<button class="snd" id="snd" aria-pressed="true">Звук: вкл</button>
-<button class="sty" id="sty" title="Только для разработки">Стиль: Мистика</button>
+<div class="tools"><button class="sty" id="sty" title="Только для разработки">Мистика</button><button class="snd" id="snd" aria-pressed="true" aria-label="Звук включён"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 
 <script>
 {
@@ -338,9 +389,17 @@ const snd=(()=>{
     [-3,3].forEach(c=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start(t);o.stop(t+dur)})};
   const perc=(v,t)=>{if(v.perc==='sistrum')sistrum(t);else if(v.perc==='drum'){drum(t);drum(t+.75,.3)}else if(v.perc==='drums'){drum(t,.4,150);drum(t+.25,.25,190);drum(t+.5,.4,150)}else if(v.perc==='heart'){drum(t,.5,70);drum(t+.28,.35,70)}};
   const phrase=(v,t,step,len)=>{v.m.slice(0,len).forEach((d,i)=>{const f=hz(v.mode,d,v.low);if(v.ins==='harp')harp(f,t+i*step,.55);else flute(f,t+i*step,step*1.1)})};
-  const go=fn=>{if(!on||!init())return;if(ac.state==='suspended')ac.resume();fn(ac.currentTime+.03)};
+  let el=null;
+  const silentWav=()=>{const sr=8000,n=sr/2,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+  const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+    if(!init())return;if(ac.state!=='running')ac.resume().catch(()=>{});
+    try{const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}
+    try{if(!el){el=new Audio(silentWav());el.loop=true;el.setAttribute('playsinline','');el.preload='auto'}if(on&&el.paused)el.play().catch(()=>{})}catch(e){}};
+  ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+  document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend().catch(()=>{});el?.pause()}else if(on){ac.resume().catch(()=>{})}});
+  const go=fn=>{if(!on)return;unlock();if(!ac)return;const run=()=>fn(ac.currentTime+.04);if(ac.state==='running')run();else ac.resume().then(run).catch(()=>{})};
   return{
-    toggle:()=>{on=!on;return on},
+    toggle:()=>{on=!on;if(!on)el?.pause();return on},
     sig:g=>go(t=>{const v=G[g].v;phrase(v,t,v.ins==='harp'?.14:.2,3);if(v.perc==='sistrum')sistrum(t,.1,2)}),
     tap:()=>go(t=>harp(hz('phrygian',4,0),t,.3)),
     seal:g=>go(t=>{sistrum(t,.2,3);drum(t,.45,90)}),
@@ -348,12 +407,12 @@ const snd=(()=>{
     reveal:g=>go(t=>{const v=G[g].v;perc(v,t);phrase(v,t+.2,v.ins==='harp'?.16:.26,6);const f=hz(v.mode,0,v.low);harp(f/2,t+.2+6*(v.ins==='harp'?.16:.26),.6)}),
     stamp:g=>go(t=>{drum(t,.55,85);sistrum(t+.05,.12,2);const v=G[g].v;harp(hz(v.mode,0,v.low),t+.3,.4);harp(hz(v.mode,4,v.low),t+.45,.35)})
   }})();
-$('snd').addEventListener('click',()=>{const o=snd.toggle();$('snd').textContent=o?'Звук: вкл':'Звук: выкл';$('snd').setAttribute('aria-pressed',o)});
+$('snd').addEventListener('click',()=>{const o=snd.toggle();$('snd').setAttribute('aria-pressed',o);$('snd').setAttribute('aria-label',o?'Звук включён':'Звук выключен');if(o)snd.tap()});
 
 let ST='gold';try{ST=localStorage.getItem('egStyle')||'gold'}catch(e){}
 let P='img/'+ST+'/';
 const STN={gold:'Мистика',tomb:'Роспись'};
-const applyStyle=()=>{P='img/'+ST+'/';document.documentElement.dataset.style=ST;$('sty').textContent='Стиль: '+STN[ST];document.querySelectorAll('.a-seal').forEach(i=>i.src=P+'seal.webp');document.querySelectorAll('.a-scroll').forEach(i=>i.src=P+'scroll.webp')};
+const applyStyle=()=>{P='img/'+ST+'/';document.documentElement.dataset.style=ST;$('sty').textContent=STN[ST];fx.flies(!$('card').hidden?(ST==='gold'?55:22):(ST==='gold'?40:16));document.querySelectorAll('.a-seal').forEach(i=>i.src=P+'seal.webp');document.querySelectorAll('.a-scroll').forEach(i=>i.src=P+'scroll.webp')};
 $('sty').addEventListener('click',()=>{ST=ST==='gold'?'tomb':'gold';try{localStorage.setItem('egStyle',ST)}catch(e){}applyStyle();drawCar();markCar();if(S.step>1)document.querySelectorAll('.ava').forEach(a=>a.src=`${P}t-${G[S.g].id}.webp`);if(D&&!$('card').hidden){const im=document.querySelector('#por img');if(im)im.src=`${P}${G[D.g].id}.webp`}});
 applyStyle();
 const theme=g=>{const r=document.documentElement.style;r.setProperty('--acc',G[g].acc);r.setProperty('--dk',G[g].dk);fx.tint(G[g].acc)};
@@ -427,7 +486,7 @@ const penSparks=svg=>{const t0=performance.now();const ts=[...svg.querySelectorA
   const loop=t=>{for(const k of ts){const q=(t-k.s)/700;if(q>=0&&q<=1){const pt=k.p.getPointAtLength(k.L*q),m=k.p.getScreenCTM();if(m){const X=m.a*pt.x+m.c*pt.y+m.e,Y=m.b*pt.x+m.d*pt.y+m.f;fx.spark(X,Y);fx.spark(X,Y)}}}if(t<end)requestAnimationFrame(loop)};requestAnimationFrame(loop)};
 
 let D=null,busy=false;
-const showCard=d=>{D=d;busy=false;theme(d.g);$('make').hidden=true;$('card').hidden=false;$('snd').hidden=false;$('sealed').hidden=false;$('spell').hidden=true;$('rev').hidden=true;$('seal').classList.remove('crack');$('sfrom').textContent=`Отправитель: ${d.from||'друг'} · по поручению ${G[d.g].gen}`;fx.flies(22);const im=new Image();im.src=`${P}${G[d.g].id}.webp`};
+const showCard=d=>{D=d;busy=false;theme(d.g);$('make').hidden=true;$('card').hidden=false;$('snd').hidden=false;$('sealed').hidden=false;$('spell').hidden=true;$('rev').hidden=true;$('seal').classList.remove('crack');$('sfrom').textContent=`Отправитель: ${d.from||'друг'} · по поручению ${G[d.g].gen}`;fx.flies(ST==='gold'?55:22);const im=new Image();im.src=`${P}${G[d.g].id}.webp`};
 $('seal').addEventListener('click',async()=>{
   if(!D||busy)return;busy=true;const f=F[G[D.g].w[D.w][1]];
   snd.seal(D.g);$('seal').classList.add('crack');{const[cx,cy]=ctr($('seal'));fx.burst(cx,cy,70,7)}
@@ -444,7 +503,7 @@ $('seal').addEventListener('click',async()=>{
 });
 $('rev').addEventListener('click',e=>{if(e.target.id==='mine'){history.replaceState(null,'',location.pathname+location.search);route();go(0)}});
 
-const route=()=>{const d=decode(location.hash.slice(1));if(d){showCard(d)}else{$('card').hidden=true;$('make').hidden=false;$('snd').hidden=false;theme(S.g);fx.flies(16)}};
+const route=()=>{const d=decode(location.hash.slice(1));if(d){showCard(d)}else{$('card').hidden=true;$('make').hidden=false;$('snd').hidden=false;theme(S.g);fx.flies(ST==='gold'?40:16)}};
 addEventListener('hashchange',route);
 
 const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;$('cart').checked=S.cart;drawCar();markCar();go(S.step||0);route()};
