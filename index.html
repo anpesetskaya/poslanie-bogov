@@ -384,10 +384,10 @@ const snd=(()=>{
   const MODES={hijaz:[0,1,4,5,7,8,10],phrygian:[0,1,3,5,7,8,10]};
   const init=()=>{if(ac)return ac;try{ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.9;
     const rev=ac.createConvolver(),len=ac.sampleRate*2.6,ir=ac.createBuffer(2,len,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rev.buffer=ir;
-    const wet=ac.createGain();wet.gain.value=.38;out.connect(ac.destination);out.connect(rev).connect(wet).connect(ac.destination)}catch(e){ac=null}return ac};
-  const hz=(mode,deg,low)=>{const s=MODES[mode],o=Math.floor(deg/7),i=((deg%7)+7)%7;return 293.66*Math.pow(2,(s[i]+12*o+low)/12)};
+    const wet=ac.createGain();wet.gain.value=.32;const comp=ac.createDynamicsCompressor();comp.threshold.value=-26;comp.knee.value=12;comp.ratio.value=6;comp.attack.value=.003;comp.release.value=.25;const mk=ac.createGain();mk.gain.value=1.6;comp.connect(mk).connect(ac.destination);out.connect(comp);out.connect(rev).connect(wet).connect(comp);window.__eg_an=ac.createAnalyser();const z=ac.createGain();z.gain.value=0;mk.connect(window.__eg_an).connect(z).connect(ac.destination)}catch(e){ac=null}return ac};
+  const hz=(mode,deg,low)=>{const s=MODES[mode],o=Math.floor(deg/7),i=((deg%7)+7)%7;return 293.66*Math.pow(2,(s[i]+12*o+Math.max(low,-5)+12)/12)};
   const ks=f=>{const k=Math.round(f);if(cache[k])return cache[k];const sr=ac.sampleRate,n=Math.round(sr/f),len=Math.round(sr*2.4),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);
-    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*.8;for(let i=1;i<n;i++)d[i]=(d[i]+d[i-1])*.5;for(let i=n;i<len;i++)d[i]=.497*(d[i-n]+d[i-n-1]);return cache[k]=b};
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*.8;for(let i=1;i<n;i++)d[i]=(d[i]+d[i-1])*.5;for(let i=n+1;i<len;i++)d[i]=.497*(d[i-n]+d[i-n-1]);d[n]=d[0]*.497;return cache[k]=b};
   const env=(t,a,dur,vol)=>{const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(out);return g};
   const harp=(f,t,vol=.5)=>{const s=ac.createBufferSource();s.buffer=ks(f);const g=ac.createGain();g.gain.value=vol;s.connect(g).connect(out);s.start(t)};
   const flute=(f,t,dur,vol=.12)=>{const o=ac.createOscillator(),o2=ac.createOscillator(),lfo=ac.createOscillator(),lg=ac.createGain(),g=env(t,.12,dur+.4,vol);o.frequency.value=f;o2.frequency.value=f*2;o2.type='sine';lfo.frequency.value=5;lg.gain.value=f*.006;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);const h=ac.createGain();h.gain.value=.18;o.connect(g);o2.connect(h).connect(g);
@@ -408,9 +408,10 @@ const snd=(()=>{
     if(!init())return;if(ac.state!=='running')ac.resume().catch(()=>{});
     try{const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}
     try{if(!el){el=new Audio(silentWav());el.loop=true;el.setAttribute('playsinline','');el.preload='auto'}if(on&&el.paused)el.play().catch(()=>{})}catch(e){}};
-  ['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+  ['touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend().catch(()=>{});el?.pause()}else if(on){ac.resume().catch(()=>{})}});
-  const go=fn=>{if(!on)return;unlock();if(!ac)return;const run=()=>fn(ac.currentTime+.04);if(ac.state==='running')run();else ac.resume().then(run).catch(()=>{})};
+  const go=fn=>{if(!on)return;unlock();if(!ac)return;const run=()=>{try{fn(ac.currentTime+.04)}catch(e){console.warn(e)}};if(ac.state==='running')run();else ac.resume().then(run).catch(()=>{})};
   return{
     toggle:()=>{on=!on;if(!on)el?.pause();return on},
     pass:g=>go(t=>{const v=G[g].v;const f=hz(v.mode,v.m[0],v.low);if(v.ins==='harp')harp(f,t,.35);else flute(f,t,.35,.09)}),
