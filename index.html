@@ -273,6 +273,19 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
 <div class="flash" id="flash"></div>
 <div class="tools"><button class="sty" id="sty" title="Только для разработки">Мистика</button><button class="snd" id="snd" aria-pressed="true" aria-label="Звук включён"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 
+<style>
+/* округлые кнопки */
+.next,.back,.sm,.cta,.hint,.sty{border-radius:999px!important}
+.next,.cta,.sm.g{box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),inset 0 0 0 4px color-mix(in srgb,var(--acc) 100%,#000 10%)}
+.back,.sm:not(.g){border-width:2px}
+.next.big{padding:0 48px}
+.arr,.snd{border-radius:50%!important}
+.arr{width:50px;height:50px;font-size:24px;line-height:1}
+.wc,.prem{border-radius:22px!important}
+input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:22px}
+.prog li.on{border-radius:999px}
+.hint{padding:12px 26px}
+</style>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -395,11 +408,12 @@ const snd=(()=>{
     if(!init())return;if(ac.state!=='running')ac.resume().catch(()=>{});
     try{const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}
     try{if(!el){el=new Audio(silentWav());el.loop=true;el.setAttribute('playsinline','');el.preload='auto'}if(on&&el.paused)el.play().catch(()=>{})}catch(e){}};
-  ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+  ['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
   document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend().catch(()=>{});el?.pause()}else if(on){ac.resume().catch(()=>{})}});
   const go=fn=>{if(!on)return;unlock();if(!ac)return;const run=()=>fn(ac.currentTime+.04);if(ac.state==='running')run();else ac.resume().then(run).catch(()=>{})};
   return{
     toggle:()=>{on=!on;if(!on)el?.pause();return on},
+    pass:g=>go(t=>{const v=G[g].v;const f=hz(v.mode,v.m[0],v.low);if(v.ins==='harp')harp(f,t,.35);else flute(f,t,.35,.09)}),
     sig:g=>go(t=>{const v=G[g].v;phrase(v,t,v.ins==='harp'?.14:.2,3);if(v.perc==='sistrum')sistrum(t,.1,2)}),
     tap:()=>go(t=>harp(hz('phrygian',4,0),t,.3)),
     seal:g=>go(t=>{sistrum(t,.2,3);drum(t,.45,90)}),
@@ -424,8 +438,12 @@ window.claude?.hot?.snapshot?.(()=>S);
 
 const drawCar=()=>{$('car').innerHTML=G.map((g,i)=>`<button class="gc" data-g="${i}" aria-pressed="${i===S.g}" aria-label="${g.n}"><img src="${P}t-${g.id}.webp" alt=""></button>`).join('')};
 const markCar=()=>{$('car').querySelectorAll('.gc').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.g));$('gname').textContent=G[S.g].n;$('gdom').textContent=G[S.g].dom;theme(S.g);if(S.step===1)$('next').textContent=`Выбрать: ${G[S.g].n}`};
-const pickGod=i=>{S.g=(i+G.length)%G.length;S.w=0;markCar();const b=$('car').children[S.g];b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});const[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(S.g)};
-$('car').addEventListener('click',e=>{const b=e.target.closest('.gc');if(b)pickGod(+b.dataset.g)});
+const pickGod=i=>{S.g=(i+G.length)%G.length;passI=S.g;S.w=0;markCar();scLock=Date.now()+700;const b=$('car').children[S.g];b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});const[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(S.g)};
+$('car').addEventListener('click',e=>{const b=e.target.closest('.gc');if(b&&+b.dataset.g!==S.g)pickGod(+b.dataset.g)});
+let scT=0,scLock=0;
+const centered=()=>{const c=$('car'),r=c.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;[...c.children].forEach((b,i)=>{const q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-mid);if(d<bd){bd=d;best=i}});return best};
+let passI=-1,passRaf=0;
+$('car').addEventListener('scroll',()=>{if(S.step!==1||Date.now()<scLock)return;if(!passRaf)passRaf=requestAnimationFrame(()=>{passRaf=0;const i=centered();if(i!==passI){passI=i;snd.pass(i)}});clearTimeout(scT);scT=setTimeout(()=>{const i=centered();passI=i;if(i!==S.g){S.g=i;S.w=0;markCar();const b=$('car').children[i],[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(i)}},140)},{passive:true});
 $('pv').addEventListener('click',()=>pickGod(S.g-1));
 $('nx').addEventListener('click',()=>pickGod(S.g+1));
 $('car').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pickGod(S.g+1)}if(e.key==='ArrowLeft'){e.preventDefault();pickGod(S.g-1)}});
