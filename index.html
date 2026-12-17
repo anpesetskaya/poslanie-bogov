@@ -286,6 +286,52 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 .prog li.on{border-radius:999px}
 .hint{padding:12px 26px}
 </style>
+<style>
+/* --- QA: короткие экраны, альбом, десктоп --- */
+@media(min-width:601px){.mh{padding-right:max(200px,5vw)}}
+@media(max-width:600px) and (max-height:700px){
+ .intro{padding-top:2vh}.eye{width:70px;margin-bottom:10px}
+ .intro h2{font-size:30px}.intro .sub{font-size:15px;margin-top:10px}
+ .next.big{margin-top:18px;min-height:52px}
+}
+@media(max-width:600px){
+ .pane[data-s="3"] .bigc{margin:12px auto 4px;min-height:66px}.pane[data-s="3"] .bc{font-size:28px;padding:8px 28px 8px 20px}
+ .pane[data-s="3"] .prem{margin-top:10px;padding:10px 16px;font-size:14px}
+ .pane[data-s="3"] .one{margin-top:14px}
+}
+@media(max-width:600px) and (max-height:780px){.pane[data-s="3"] .sub,.pane[data-s="2"] .sub{display:none}}
+/* верхние кнопки прячутся, когда листаешь вниз */
+.tools{transition:opacity .3s,transform .3s}
+.tools.away{opacity:0;transform:translateY(-12px);pointer-events:none}
+/* альбомный телефон */
+@media(max-height:500px) and (orientation:landscape){
+ .mh{padding-top:8px;min-height:0}.mh h1{display:none}
+ .panes{justify-content:flex-start;padding-top:26px;padding-bottom:80px}
+ .pane>h2{padding:0 150px}
+ .pane>h2{font-size:26px}.pane>.sub{display:none}
+ .intro h2{font-size:28px;max-width:30ch}.intro .sub{display:block;font-size:14px;max-width:70ch}.eye{width:56px;margin-bottom:6px}.next.big{margin-top:12px;min-height:46px}
+ .who{display:none}
+ .carw{margin-top:0}.car{padding-top:8px;padding-bottom:8px}
+ .gc{width:110px!important}.car{padding-left:calc(50% - 55px)!important;padding-right:calc(50% - 55px)!important}
+ .gname{font-size:24px}.gdom{font-size:13px;margin:0}
+ .one{margin-top:10px}.one input{min-height:50px;font-size:22px}
+ .pane[data-s="3"] .bigc{display:none}.prem{margin-top:8px;padding:8px 14px}
+ .wishes{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.wc{font-size:14px;padding:10px 12px}
+ .sbox{width:220px}.done-t{font-size:26px}.lrow{margin-top:10px}
+ .nav{padding:6px 16px}.back,.next{min-height:44px}
+ #sealed .k{font-size:28px;max-width:30ch}.scrollw{width:min(360px,60vw);margin:8px 0}
+ #card .stage{padding-top:56px}
+}
+/* поздравление рядом с портретом на широких экранах и в альбоме */
+@media(min-width:900px),(max-height:500px) and (orientation:landscape){
+ .reveal{max-width:1080px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;column-gap:clamp(24px,4vw,56px)}
+ .reveal .portrait{width:100%!important;max-width:420px;justify-self:end;max-height:calc(100svh - 120px);aspect-ratio:4/5;height:auto}
+ .reveal .speech{margin-top:0}
+ .reveal .cta{grid-column:1/-1;justify-self:center}
+}
+@media(max-height:500px) and (orientation:landscape){.reveal{align-items:start}.reveal .cta{grid-column:2}.reveal .portrait{max-height:calc(100svh - 80px);width:auto!important;height:calc(100svh - 80px)}.speech{padding:24px 26px}
+ .prog{gap:5px}.prog li{padding:0;width:12px;height:12px;border:0;background:#3a3f55;border-radius:2px;transform:rotate(45deg)}.prog li::before,.prog li span,.prog li.on span{display:none!important}.prog li.on{background:var(--acc);width:14px;height:14px}.prog li.done{background:color-mix(in srgb,var(--acc) 55%,#3a3f55)}}
+</style>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -524,6 +570,7 @@ $('rev').addEventListener('click',e=>{if(e.target.id==='mine'){history.replaceSt
 
 const route=()=>{const d=decode(location.hash.slice(1));if(d){showCard(d)}else{$('card').hidden=true;$('make').hidden=false;$('snd').hidden=false;theme(S.g);fx.flies(ST==='gold'?40:16)}};
 addEventListener('hashchange',route);
+const away=()=>{const y=$('card').hidden?scrollY:$('card').scrollTop;document.querySelector('.tools').classList.toggle('away',y>40)};addEventListener('scroll',away,{passive:true});$('card').addEventListener('scroll',away,{passive:true});addEventListener('hashchange',()=>setTimeout(away,50));
 
 const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;$('cart').checked=S.cart;drawCar();markCar();go(S.step||0);route()};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
