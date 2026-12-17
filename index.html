@@ -398,8 +398,9 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 </style>
 <style>
 /* надпись иероглифами: один чистый слой золота, одна тень */
-.spellh,.glyphs{display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap;font-family:EgH,serif;line-height:1.1}
-.spellh{font-size:min(104px,calc(86vw / var(--n) * 1.25));color:#f3d27a;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 55%,transparent))}
+.spellh,.glyphs{display:flex;flex-direction:column;align-items:center;gap:.12em;font-family:EgH,serif;line-height:1.1}
+.ln{display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap}
+.spellh{font-size:min(104px,calc(86vw / var(--n) * 1.2));color:#f3d27a;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 55%,transparent))}
 .q{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;height:1.05em;margin:0 .04em;vertical-align:bottom}
 .q>span{display:block;line-height:1}
 .q.r2>span{font-size:.56em;line-height:.92}
@@ -408,7 +409,7 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 .go .spellh .q{clip-path:inset(-10% -10% -10% -10%);opacity:1}
 .sep{display:inline-block;width:.35em}
 .spellt{font-family:Cormorant,Georgia,serif!important;font-size:22px!important;letter-spacing:.06em;color:color-mix(in srgb,var(--acc) 80%,#fff)!important}
-.glyphs{font-size:min(46px,calc(70vw / var(--n) * 1.15));color:#1f3a8a;height:auto!important;margin:8px auto 4px}
+.glyphs{font-size:min(44px,calc(70vw / var(--n) * 1.15));color:#1f3a8a;height:auto!important;margin:8px auto 4px}
 
 </style>
 <script>
@@ -451,7 +452,14 @@ const G=[
 ['Анубис провожает твой старый год и уносит с собой всё тяжёлое.','B'],
 ['Анубис хранит твой путь: пусть каждая дорога нового года ведёт к хорошему.','A']]}
 ];
-const NM=[['𓂋/𓂝 𓇳','rꜥ'],['𓉡','ḥwt-ḥr'],['𓃀/𓋴 𓀭','bs'],['𓅝','ḏḥwtj'],['𓊨/𓏏 𓁐','ꜣst'],['𓂋/𓈖/𓈖 𓅱 𓏏/𓏏 𓆗','rnnwtt'],['𓇋 𓈖/𓊪 𓅱 𓃣','jnpw']];
+const NM=[
+['𓂋/𓂝 𓇳','rꜥ','𓎟 𓊪/𓏏 𓇯','nb pt','владыка неба'],
+['𓉡','ḥwt-ḥr','𓎟/𓏏 𓊪/𓏏 𓇯','nbt pt','владычица неба'],
+['𓃀/𓋴 𓀭','bs','𓊹 𓉻','nṯr ꜥꜣ','великий бог'],
+['𓅝','ḏḥwtj','𓎟 𓊹 𓌃','nb mdw-nṯr','владыка божественных слов'],
+['𓊨/𓏏 𓁐','ꜣst','𓅐/𓏏 𓊹','mwt nṯr','мать бога'],
+['𓂋/𓈖/𓈖 𓅱 𓏏/𓏏 𓆗','rnnwtt','𓊹/𓏏 𓉻/𓏏','nṯrt ꜥꜣt','великая богиня'],
+['𓇋 𓈖/𓊪 𓅱 𓃣','jnpw','𓎟 𓂦/𓂋 𓇾','nb tꜣ-ḏsr','владыка священной земли']];
 const F={
 A:{h:'𓋹 𓍑 𓋴',g:['ankh','wedja','seneb'],tr:'ꜥnḫ wḏꜣ snb',ru:'Жизнь, процветание, здоровье!'},
 B:{h:'𓄋/𓏏 𓆳 𓏏/𓇳 𓄤 𓂋/𓏏',g:['wp','rnpt','nfr','t'],tr:'wpt rnpt nfrt',ru:'Доброго открытия года!'},
@@ -468,9 +476,11 @@ t:{w:46,p:[['M5 96C5 74 41 74 41 96Z',1]]}
 };
 const glyphSVG=(keys,cls,glow)=>{let x=0;const parts=keys.map(k=>{const g=GL[k];const s=`<g transform="translate(${x} 0)">${g.p.map(([d,f])=>(glow?`<path class="gl" pathLength="1" d="${d}"/>`:'')+`<path class="${f?'gf':'gs'}" pathLength="1" d="${d}"/>`).join('')}</g>`;x+=g.w+14;return s}).join('');return `<svg class="${cls}" viewBox="-8 -4 ${x} 108" aria-hidden="true">${parts}</svg>`};
 const quads=t=>t.split(' ').map(q=>{const r=q.split('/');return `<span class="q r${r.length}">${r.map(x=>`<span>${x}</span>`).join('')}</span>`}).join('');
-const inscr=(d,cls)=>{const n=NM[d.g],f=F[G[d.g].w[d.w][1]];return `<div class="${cls}" style="--n:${n[0].split(' ').length+f.h.split(' ').length+.4}">${quads(n[0])}<i class="sep"></i>${quads(f.h)}</div>`};
-const inscrTr=d=>NM[d.g][1]+' · '+F[G[d.g].w[d.w][1]].tr;
-const inscrRu=d=>`${G[d.g].n}: «${F[G[d.g].w[d.w][1]].ru.replace(/!$/,'')}»`;
+const inscr=(d,cls)=>{const n=NM[d.g],f=F[G[d.g].w[d.w][1]];const a=n[0].split(' ').length+n[2].split(' ').length+.4,b=f.h.split(' ').length;return `<div class="${cls}" style="--n:${Math.max(a,b)}"><div class="ln">${quads(n[0])}<i class="sep"></i>${quads(n[2])}</div><div class="ln">${quads(f.h)}</div></div>`};
+const fitIns=(el,maxPx,frac)=>{if(!el)return;const run=()=>{const maxW=Math.min(innerWidth*frac,el.parentElement.clientWidth||innerWidth);el.style.fontSize=maxPx+'px';const w=Math.max(...[...el.querySelectorAll('.ln')].map(l=>l.scrollWidth));if(w>maxW)el.style.fontSize=(maxPx*maxW/w).toFixed(1)+'px'};run();document.fonts?.ready?.then(run)};
+addEventListener('resize',()=>{fitIns(document.querySelector('.spellh'),96,.88);document.querySelectorAll('.glyphs').forEach(g=>fitIns(g,44,.8))});
+const inscrTr=d=>NM[d.g][1]+' '+NM[d.g][3]+' · '+F[G[d.g].w[d.w][1]].tr;
+const inscrRu=d=>`${G[d.g].n}, ${NM[d.g][4]}: «${F[G[d.g].w[d.w][1]].ru.replace(/!$/,'')}»`;
 const M={а:'𓄿',б:'𓃀',в:'𓆑',г:'𓎼',д:'𓂧',е:'𓇋',ё:'𓇋𓅱',ж:'𓆓',з:'𓊃',и:'𓇋',й:'𓇌',к:'𓎡',л:'𓃭',м:'𓅓',н:'𓈖',о:'𓅱',п:'𓊪',р:'𓂋',с:'𓋴',т:'𓏏',у:'𓅱',ф:'𓆑',х:'𓐍',ц:'𓏏𓋴',ч:'𓍿',ш:'𓈙',щ:'𓈙',ы:'𓇌',э:'𓇋',ю:'𓇌𓅱',я:'𓇌𓄿',
 a:'𓄿',b:'𓃀',c:'𓎡',d:'𓂧',e:'𓇋',f:'𓆑',g:'𓎼',h:'𓉔',i:'𓇋',j:'𓆓',k:'𓎡',l:'𓃭',m:'𓅓',n:'𓈖',o:'𓅱',p:'𓊪',q:'𓈎',r:'𓂋',s:'𓋴',t:'𓏏',u:'𓅱',v:'𓆑',w:'𓅱',x:'𓎡𓋴',y:'𓇌',z:'𓊃'};
 const nameGlyphs=n=>{const a=[...String(n).toLowerCase()].flatMap(c=>[...(M[c]||'')]).slice(0,10);return a.length?a:['𓋹']};
@@ -641,12 +651,12 @@ $('seal').addEventListener('click',async()=>{
   snd.seal(D.g);$('seal').classList.add('crack');{const[cx,cy]=ctr($('seal'));fx.burst(cx,cy,70,7)}
   await wait(700);flash();
   $('sealed').hidden=true;const sp=$('spell');sp.classList.remove('go','out');sp.hidden=false;
-  $('spellg').innerHTML=inscr(D,'spellh');$('spellt').textContent=inscrTr(D);
+  $('spellg').innerHTML=inscr(D,'spellh');fitIns($('spellg').firstElementChild,96,.88);$('spellt').textContent=inscrTr(D);
   const T=stagger(sp,.3);snd.spell(D.g,T+1);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{sp.classList.add('go');penSparks(sp.querySelector('.spellh'))}));
   await wait((T+1.3)*1000);sp.classList.add('out');{const[cx,cy]=ctr(sp.querySelector('.spellh'));fx.burst(cx,cy,50,5)}
   await wait(700);flash();snd.reveal(D.g);
-  sp.hidden=true;const r=$('rev');r.classList.remove('go');r.innerHTML=revealHTML(D);stagger(r,1.5);r.hidden=false;$('card').scrollTop=0;
+  sp.hidden=true;const r=$('rev');r.classList.remove('go');r.innerHTML=revealHTML(D);r.querySelectorAll('.glyphs').forEach(g=>fitIns(g,44,.8));stagger(r,1.5);r.hidden=false;$('card').scrollTop=0;
   requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('go')));
   await wait(900);fx.rain(40);
 });
