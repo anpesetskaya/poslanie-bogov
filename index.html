@@ -159,7 +159,7 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
   </header>
   <div class="panes">
     <div class="pane intro" data-s="0">
-      <div class="sun"><img class="eye a-seal" alt=""></div>
+      <img class="eye a-seal" alt="">
       <h2>Решили поздравить кого-то по-настоящему?</h2>
       <p class="sub">Древние боги Египта передадут ваше послание лично. Получатель сломает печать, увидит, как проступают иероглифы, и бог сам поздравит его с Новым годом.</p>
       <button class="next big" id="begin">Призвать богов</button>
@@ -334,48 +334,59 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 <style>
 /* ===== Египетский интерфейс ===== */
 .intro h2,.intro .sub,.pane>h2,.pane>.sub,#sealed .k,#sealed .f{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
-[data-style=gold] .bgf{background:linear-gradient(rgba(3,6,20,.30),rgba(3,6,20,.10) 45%,rgba(3,6,20,.55)),url(img/gold/bg-tall.webp) center bottom/cover no-repeat,#04071a}
-@media(min-aspect-ratio:1/1){[data-style=gold] .bgf{background:linear-gradient(rgba(3,6,20,.35),rgba(3,6,20,.15) 45%,rgba(3,6,20,.6)),url(img/gold/bg-wide.webp) center/cover no-repeat,#04071a}}
-/* кнопки-картуши: чёрный контур росписи + узел картуша */
-.next,.cta,.sm,.back,.hint{position:relative;margin-right:12px;border-radius:999px!important}
-.next,.cta,.sm.g,.hint{background:var(--acc)!important;color:#1b1206!important;border:2px solid #1b1206!important;font-weight:700}
-.back,.sm:not(.g){background:rgba(6,9,26,.78)!important;color:var(--acc)!important;border:2px solid var(--acc)!important}
-.next::after,.cta::after,.sm::after,.back::after,.hint::after{content:"";position:absolute;right:-10px;top:20%;bottom:20%;width:6px;border-radius:3px;background:var(--acc);border:2px solid #1b1206}
-.back::after,.sm:not(.g)::after{border-color:transparent}
-.next:not(.big)::before,.next.big::before,.cta::before,.sm.g::before,.hint::before{content:"";display:inline-block;width:11px;height:18px;margin:0 10px -3px 0;background:#1b1206;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201C6.8%201%204.3%205%204.3%209.6c0%203.7%202.2%206.8%204.6%208.9H1.5v4.2H10V39h4V22.7h8.5v-4.2h-7.4c2.4-2.1%204.6-5.2%204.6-8.9C19.7%205%2017.2%201%2012%201zm0%204.3c2.4%200%203.4%202.1%203.4%204.4%200%203-1.9%205.6-3.4%207.1-1.5-1.5-3.4-4.1-3.4-7.1%200-2.3%201-4.4%203.4-4.4z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201C6.8%201%204.3%205%204.3%209.6c0%203.7%202.2%206.8%204.6%208.9H1.5v4.2H10V39h4V22.7h8.5v-4.2h-7.4c2.4-2.1%204.6-5.2%204.6-8.9C19.7%205%2017.2%201%2012%201zm0%204.3c2.4%200%203.4%202.1%203.4%204.4%200%203-1.9%205.6-3.4%207.1-1.5-1.5-3.4-4.1-3.4-7.1%200-2.3%201-4.4%203.4-4.4z%22/%3E%3C/svg%3E") center/contain no-repeat;}
-.next:disabled::before{opacity:.5}
-.nav div{padding-right:12px}
-.nav::before{content:"";position:absolute;left:0;right:0;top:-15px;height:14px;background:var(--acc);opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2028%2016%22%3E%3Crect%20y%3D%2214%22%20width%3D%2228%22%20height%3D%222%22/%3E%3Cpath%20d%3D%22M14%201C11%205%2011%209%2014%2013%2017%209%2017%205%2014%201z%22/%3E%3Cpath%20d%3D%22M14%2013C10%2012.5%206.5%209.5%205.5%205%209%207%2012%209.5%2014%2013zM14%2013c4-.5%207.5-3.5%208.5-8-3.5%202-6.5%204.5-8.5%208z%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2211%22%20r%3D%222.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2211%22%20r%3D%222.2%22/%3E%3C/svg%3E") 0 0/28px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2028%2016%22%3E%3Crect%20y%3D%2214%22%20width%3D%2228%22%20height%3D%222%22/%3E%3Cpath%20d%3D%22M14%201C11%205%2011%209%2014%2013%2017%209%2017%205%2014%201z%22/%3E%3Cpath%20d%3D%22M14%2013C10%2012.5%206.5%209.5%205.5%205%209%207%2012%209.5%2014%2013zM14%2013c4-.5%207.5-3.5%208.5-8-3.5%202-6.5%204.5-8.5%208z%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2211%22%20r%3D%222.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2211%22%20r%3D%222.2%22/%3E%3C/svg%3E") 0 0/28px 14px repeat-x}
-.nav{border-top:2px solid color-mix(in srgb,var(--acc) 60%,transparent)!important}
-/* шаги: анхи вместо ромбиков */
 .prog li{transform:none!important;border:0!important;padding:0!important;border-radius:0!important;width:12px!important;height:20px!important;background:rgba(255,255,255,.22)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201C6.8%201%204.3%205%204.3%209.6c0%203.7%202.2%206.8%204.6%208.9H1.5v4.2H10V39h4V22.7h8.5v-4.2h-7.4c2.4-2.1%204.6-5.2%204.6-8.9C19.7%205%2017.2%201%2012%201zm0%204.3c2.4%200%203.4%202.1%203.4%204.4%200%203-1.9%205.6-3.4%207.1-1.5-1.5-3.4-4.1-3.4-7.1%200-2.3%201-4.4%203.4-4.4z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201C6.8%201%204.3%205%204.3%209.6c0%203.7%202.2%206.8%204.6%208.9H1.5v4.2H10V39h4V22.7h8.5v-4.2h-7.4c2.4-2.1%204.6-5.2%204.6-8.9C19.7%205%2017.2%201%2012%201zm0%204.3c2.4%200%203.4%202.1%203.4%204.4%200%203-1.9%205.6-3.4%207.1-1.5-1.5-3.4-4.1-3.4-7.1%200-2.3%201-4.4%203.4-4.4z%22/%3E%3C/svg%3E") center/contain no-repeat;}
 .prog li span,.prog li::before{display:none!important}
 .prog li.done{background:color-mix(in srgb,var(--acc) 60%,#000)!important}
 .prog li.on{background:var(--acc)!important;width:15px!important;height:25px!important}
 .prog{gap:8px!important;align-items:center}
-/* крылатое солнце: аватар бога и печать становятся солнечным диском */
-.who,.sun{position:relative;display:flex;justify-content:center}
-.who::before,.sun::before{content:"";position:absolute;left:50%;top:50%;width:300px;height:66px;transform:translate(-50%,-50%);background:var(--acc);opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2044%22%3E%3Cpath%20d%3D%22M118%2014C146%206%20176%204%20199%2011l-2%205C174%2011%20146%2013%20118%2021z%22/%3E%3Cpath%20d%3D%22M118%2023C146%2016%20170%2016%20193%2022l-3%205C168%2021%20145%2023%20118%2029z%22/%3E%3Cpath%20d%3D%22M118%2031C142%2026%20162%2027%20183%2033l-4%204C160%2031%20141%2032%20118%2036z%22/%3E%3Cg%20transform%3D%22translate%28200%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M118%2014C146%206%20176%204%20199%2011l-2%205C174%2011%20146%2013%20118%2021z%22/%3E%3Cpath%20d%3D%22M118%2023C146%2016%20170%2016%20193%2022l-3%205C168%2021%20145%2023%20118%2029z%22/%3E%3Cpath%20d%3D%22M118%2031C142%2026%20162%2027%20183%2033l-4%204C160%2031%20141%2032%20118%2036z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2044%22%3E%3Cpath%20d%3D%22M118%2014C146%206%20176%204%20199%2011l-2%205C174%2011%20146%2013%20118%2021z%22/%3E%3Cpath%20d%3D%22M118%2023C146%2016%20170%2016%20193%2022l-3%205C168%2021%20145%2023%20118%2029z%22/%3E%3Cpath%20d%3D%22M118%2031C142%2026%20162%2027%20183%2033l-4%204C160%2031%20141%2032%20118%2036z%22/%3E%3Cg%20transform%3D%22translate%28200%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M118%2014C146%206%20176%204%20199%2011l-2%205C174%2011%20146%2013%20118%2021z%22/%3E%3Cpath%20d%3D%22M118%2023C146%2016%20170%2016%20193%2022l-3%205C168%2021%20145%2023%20118%2029z%22/%3E%3Cpath%20d%3D%22M118%2031C142%2026%20162%2027%20183%2033l-4%204C160%2031%20141%2032%20118%2036z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
-.who img,.sun img{position:relative}
-.sun::before{width:min(420px,92vw);height:92px}
-.pane[data-s="1"]>h2::before,.pane[data-s="5"] .done-t::before{content:"";display:block;width:min(200px,55vw);height:44px;margin:0 auto 10px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2044%22%3E%3Cpath%20d%3D%22M118%2014C146%206%20176%204%20199%2011l-2%205C174%2011%20146%2013%20118%2021z%22/%3E%3Cpath%20d%3D%22M118%2023C146%2016%20170%2016%20193%2022l-3%205C168%2021%20145%2023%20118%2029z%22/%3E%3Cpath%20d%3D%22M118%2031C142%2026%20162%2027%20183%2033l-4%204C160%2031%20141%2032%20118%2036z%22/%3E%3Cg%20transform%3D%22translate%28200%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M118%2014C146%206%20176%204%20199%2011l-2%205C174%2011%20146%2013%20118%2021z%22/%3E%3Cpath%20d%3D%22M118%2023C146%2016%20170%2016%20193%2022l-3%205C168%2021%20145%2023%20118%2029z%22/%3E%3Cpath%20d%3D%22M118%2031C142%2026%20162%2027%20183%2033l-4%204C160%2031%20141%2032%20118%2036z%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2220%22%20r%3D%2213%22/%3E%3Cpath%20d%3D%22M84%2034c2-6%206-6%206-1s-3%207-6%203zM116%2034c-2-6-6-6-6-1s3%207%206%203z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2044%22%3E%3Cpath%20d%3D%22M118%2014C146%206%20176%204%20199%2011l-2%205C174%2011%20146%2013%20118%2021z%22/%3E%3Cpath%20d%3D%22M118%2023C146%2016%20170%2016%20193%2022l-3%205C168%2021%20145%2023%20118%2029z%22/%3E%3Cpath%20d%3D%22M118%2031C142%2026%20162%2027%20183%2033l-4%204C160%2031%20141%2032%20118%2036z%22/%3E%3Cg%20transform%3D%22translate%28200%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M118%2014C146%206%20176%204%20199%2011l-2%205C174%2011%20146%2013%20118%2021z%22/%3E%3Cpath%20d%3D%22M118%2023C146%2016%20170%2016%20193%2022l-3%205C168%2021%20145%2023%20118%2029z%22/%3E%3Cpath%20d%3D%22M118%2031C142%2026%20162%2027%20183%2033l-4%204C160%2031%20141%2032%20118%2036z%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2220%22%20r%3D%2213%22/%3E%3Cpath%20d%3D%22M84%2034c2-6%206-6%206-1s-3%207-6%203zM116%2034c-2-6-6-6-6-1s3%207%206%203z%22/%3E%3C/svg%3E") center/contain no-repeat;}
-@media(max-height:720px){.pane[data-s="1"]>h2::before,.pane[data-s="5"] .done-t::before{display:none}}
-.panes{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
-@media(max-height:500px) and (orientation:landscape){.panes{padding-bottom:100px!important}}
-/* пожелания: анх вместо кружка, рамка как у росписи */
 .wc{position:relative;padding-left:52px!important}
 .wc::before{content:"";position:absolute;left:18px;top:50%;width:14px;height:24px;margin-top:-12px;background:rgba(255,255,255,.25);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201C6.8%201%204.3%205%204.3%209.6c0%203.7%202.2%206.8%204.6%208.9H1.5v4.2H10V39h4V22.7h8.5v-4.2h-7.4c2.4-2.1%204.6-5.2%204.6-8.9C19.7%205%2017.2%201%2012%201zm0%204.3c2.4%200%203.4%202.1%203.4%204.4%200%203-1.9%205.6-3.4%207.1-1.5-1.5-3.4-4.1-3.4-7.1%200-2.3%201-4.4%203.4-4.4z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201C6.8%201%204.3%205%204.3%209.6c0%203.7%202.2%206.8%204.6%208.9H1.5v4.2H10V39h4V22.7h8.5v-4.2h-7.4c2.4-2.1%204.6-5.2%204.6-8.9C19.7%205%2017.2%201%2012%201zm0%204.3c2.4%200%203.4%202.1%203.4%204.4%200%203-1.9%205.6-3.4%207.1-1.5-1.5-3.4-4.1-3.4-7.1%200-2.3%201-4.4%203.4-4.4z%22/%3E%3C/svg%3E") center/contain no-repeat;}
 .wc[aria-pressed=true]::before{background:var(--acc)}
-/* поле имени — картуш */
-.one{position:relative}
-.one::after{content:"";position:absolute;right:-11px;top:16%;bottom:16%;width:7px;border-radius:3px;background:var(--acc)}
 .one input{border-color:color-mix(in srgb,var(--acc) 70%,transparent)!important}
-.one{padding-right:6px}
-/* портрет и папирус: лотосовый фриз сверху */
 .speech::before{content:"";position:absolute;left:8%;right:8%;top:-28px;height:14px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2028%2016%22%3E%3Crect%20y%3D%2214%22%20width%3D%2228%22%20height%3D%222%22/%3E%3Cpath%20d%3D%22M14%201C11%205%2011%209%2014%2013%2017%209%2017%205%2014%201z%22/%3E%3Cpath%20d%3D%22M14%2013C10%2012.5%206.5%209.5%205.5%205%209%207%2012%209.5%2014%2013zM14%2013c4-.5%207.5-3.5%208.5-8-3.5%202-6.5%204.5-8.5%208z%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2211%22%20r%3D%222.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2211%22%20r%3D%222.2%22/%3E%3C/svg%3E") 0 0/28px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2028%2016%22%3E%3Crect%20y%3D%2214%22%20width%3D%2228%22%20height%3D%222%22/%3E%3Cpath%20d%3D%22M14%201C11%205%2011%209%2014%2013%2017%209%2017%205%2014%201z%22/%3E%3Cpath%20d%3D%22M14%2013C10%2012.5%206.5%209.5%205.5%205%209%207%2012%209.5%2014%2013zM14%2013c4-.5%207.5-3.5%208.5-8-3.5%202-6.5%204.5-8.5%208z%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2211%22%20r%3D%222.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2211%22%20r%3D%222.2%22/%3E%3C/svg%3E") 0 0/28px 14px repeat-x;opacity:.85}
 @media(min-width:900px),(max-height:500px) and (orientation:landscape){.speech::before{top:-24px}}
 .reveal .portrait{margin-bottom:22px}
 @media(min-width:900px),(max-height:500px) and (orientation:landscape){.reveal .portrait{margin-bottom:0}}
+/* фон: приглушённый */
+[data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 35%,rgba(2,4,14,.45),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-tall.webp) center bottom/cover no-repeat,#03050f}
+@media(min-aspect-ratio:1/1){[data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 40%,rgba(2,4,14,.4),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-wide.webp) center/cover no-repeat,#03050f}}
+/* ===== Единая система =====
+   1) свечение --glow только у активного/главного: главные кнопки, выбранный бог, выбранное пожелание, поле в фокусе, картуш, печать, портрет
+   2) рамки везде 1px, цвет акцента; узоров нет
+   3) скругления: кнопки и поля — пилюля, карточки — 18px, портрет — арка */
+:root{--glow:0 0 22px color-mix(in srgb,var(--acc) 38%,transparent),0 0 2px color-mix(in srgb,var(--acc) 50%,transparent)}
+/* кнопки: сдержанные, без декора */
+.next,.cta,.sm,.back,.hint{border-radius:999px!important;font-family:Forum,Georgia,serif!important;font-weight:400!important;font-size:19px!important;letter-spacing:.02em;animation:none!important;transition:background .25s,box-shadow .25s,border-color .25s,color .25s}
+.next,.cta,.sm.g,.hint{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 92%,#fff),var(--acc))!important;color:#1a1207!important;border:1px solid color-mix(in srgb,var(--acc) 70%,#000)!important;box-shadow:var(--glow)!important}
+.back,.sm:not(.g),.arr,.sty,.snd{box-shadow:none!important}
+.next:disabled{box-shadow:none!important}
+.back,.sm:not(.g){background:rgba(8,10,22,.55)!important;color:color-mix(in srgb,var(--acc) 85%,#fff)!important;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent)!important}
+.next:hover,.cta:hover,.sm.g:hover{filter:brightness(1.06)}
+.back:hover,.sm:not(.g):hover{border-color:var(--acc)!important}
+.next:disabled{opacity:.4}
+.nav{background:linear-gradient(transparent,rgba(3,5,14,.92) 40%)!important;border-top:0!important}
+.wc{background:rgba(8,10,22,.6)!important;border:1px solid rgba(255,255,255,.1)!important}
+.wc{border-radius:18px!important;transform:none!important}
+.wc[aria-pressed=true]{border-color:color-mix(in srgb,var(--acc) 70%,transparent)!important;background:color-mix(in srgb,var(--acc) 10%,rgba(8,10,22,.7))!important;box-shadow:var(--glow)!important}
+.one input,input[type=text]{background:rgba(8,10,22,.6)!important;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)!important}
+.one input:focus{border-color:var(--acc)!important;box-shadow:var(--glow)!important}
+.one::after{display:none!important}
+.prem{border-radius:18px!important;background:rgba(8,10,22,.6)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:none!important}
+.arr{background:rgba(8,10,22,.55)!important;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent)!important}
+.sty,.snd{border-width:1px!important}
+.eye,.seal img,.sbox .se{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--acc) 40%,transparent))!important}
+.seal::before{display:none!important}
+.gc{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)!important;box-shadow:none!important}
+.gc[aria-pressed=true]{border-color:var(--acc)!important;box-shadow:var(--glow)!important}
+.who img{border:1px solid var(--acc)!important;box-shadow:var(--glow)!important}
+.portrait{border:1px solid var(--acc)!important;box-shadow:var(--glow)!important}
+.portrait::after{display:none!important}
+.bc,.cart{border-width:1px!important}.bc{box-shadow:var(--glow)!important;background:rgba(8,10,22,.6)!important}
+.bc::after,.cart::after{width:4px!important}
+.speech::before{display:none!important}
+.speech{border:1px solid var(--acc)!important;border-image:none!important;border-radius:18px!important;box-shadow:var(--glow)!important;background:#efe3c3!important}
+.lrow input{border-radius:999px!important}
+.flash{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,transparent),transparent 65%)!important}
 </style>
 <script>
 {
