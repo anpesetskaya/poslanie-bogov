@@ -169,7 +169,7 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
   <div class="panes">
     <div class="pane intro" data-s="0">
       <img class="eye a-seal" alt="">
-      <h2>Решили поздравить кого-то по-настоящему?</h2>
+      <h2>Решили поздравить кого&#8209;то по&#8209;настоящему?</h2>
       <p class="sub">Древние боги Египта передадут ваше послание лично. Получатель сломает печать, увидит, как проступают иероглифы, и бог сам поздравит его с Новым годом.</p>
       <button class="next big" id="begin">Призвать богов</button>
     </div>
@@ -275,7 +275,7 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
     <h2 class="k">Вам пришло послание из Древнего Египта</h2>
     <p class="f" id="sfrom"></p>
     <div class="scrollw"><img class="a-scroll" alt="Свиток папируса"><button class="seal" id="seal" aria-label="Сломать печать"><img class="a-seal" alt=""></button></div>
-    <p class="hint">Сломайте печать</p>
+    <button class="hint" id="hintbtn" type="button">Сломайте печать</button>
     <p class="f">Лучше со звуком</p>
   </div>
   <div class="stage" id="spell" hidden><div class="spellw"><div id="spellg"></div><p class="spellt" id="spellt"></p></div></div>
@@ -414,6 +414,31 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 .spellt{font-family:Cormorant,Georgia,serif!important;font-size:22px!important;letter-spacing:.06em;color:color-mix(in srgb,var(--acc) 80%,#fff)!important}
 .glyphs{font-size:min(44px,calc(70vw / var(--n) * 1.15));color:#1f3a8a;height:auto!important;margin:8px auto 4px}
 
+</style>
+<style>
+/* ===== Design-director: проверка ===== */
+/* 1. заголовки без висячих переносов */
+.intro h2,#sealed .k,.pane>h2{text-wrap:balance}
+.intro h2{max-width:13em!important}
+#sealed .k{max-width:12em!important}
+/* 2. подсказка — настоящая кнопка */
+#hintbtn{border:0;cursor:pointer;min-height:48px}
+/* 3. шкала текста: подзаголовки 16, лид 18, имя бога = H2, подпись 24 */
+.pane>.sub,#sealed .f,.pane[data-s="2"] .sub,.pane[data-s="3"] .sub,#wfor,#dsub,#fsub{font-size:16px!important}
+.intro .sub{font-size:18px!important}
+.gname{font-size:32px!important;line-height:1.1!important;margin-top:8px!important}
+.gdom{font-size:16px!important;margin-top:4px!important}
+.wish{font-size:18px!important}
+.sig{font-size:24px!important}
+.prem span{font-size:16px}
+/* 4. отступы по сетке 8 */
+.pane>.sub,#wfor,#dsub,#fsub{margin-top:8px!important}
+#sealed .f{margin-top:8px!important}
+.intro .next.big{margin-top:32px!important}
+.note,.lnote{margin-top:16px!important}
+.who{margin-bottom:16px!important}
+/* 5. выравнивание блока ссылки по центру, как остальные кнопки */
+.lrow{justify-content:center}
 </style>
 <script>
 {
@@ -668,6 +693,7 @@ const penSparks=box=>{const t0=performance.now();const ts=[...box.querySelectorA
 
 let D=null,busy=false;
 const showCard=d=>{D=d;busy=false;theme(d.g);$('make').hidden=true;$('card').hidden=false;$('snd').hidden=false;$('sealed').hidden=false;$('spell').hidden=true;$('rev').hidden=true;$('seal').classList.remove('crack');$('sfrom').textContent=`Отправитель: ${d.from||'друг'} · по поручению ${G[d.g].gen}`;fx.flies(ST==='gold'?55:22);const im=new Image();im.src=`${P}${G[d.g].id}.webp`};
+$('hintbtn').addEventListener('click',()=>$('seal').click());
 $('seal').addEventListener('click',async()=>{
   if(!D||busy)return;busy=true;const f=F[G[D.g].w[D.w][1]];
   snd.seal(D.g);$('seal').classList.add('crack');{const[cx,cy]=ctr($('seal'));fx.burst(cx,cy,70,7)}
