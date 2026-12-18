@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Послание от древних богов</title>
 <meta name="claude:search" content="Пошаговый конструктор новогодних поздравлений от древнеегипетских богов в стиле росписей гробниц: интро, выбор бога, от кого, кому, пожелание, печать. Получатель ломает глиняную печать, иероглифы прорисовываются под звуки арфы, систра и флейты, появляется бог на стеле и поздравление на папирусе с именем в картуше. Плоские минеральные пигменты, звёздный потолок гробницы.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
 <link rel="preload" as="font" type="font/woff2" href="fonts/hiero.woff2" crossorigin>
@@ -190,7 +191,7 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
       <p class="sub">Имя получателя боги запишут иероглифами в царском картуше, как у фараонов.</p>
       <div class="one"><input type="text" id="to" maxlength="24" autocomplete="off" value="Маша" aria-label="Имя получателя" placeholder="Имя получателя"></div>
       <div class="bigc"><div class="bc hg" id="bc"></div></div>
-      <label class="prem"><input type="checkbox" id="cart" checked><span>Записать имя в картуше</span><em>Премиум,<br>99 ₽ в боевой версии</em></label>
+      <label class="prem"><input type="checkbox" id="cart" checked><span>Записать имя в картуше</span><em id="premPrice">Премиум,<br>99 ₽ в боевой версии</em></label>
     </div>
     <div class="pane" data-s="4" hidden>
       <div class="who"><img class="ava" alt=""></div>
@@ -204,6 +205,8 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
       <h2 class="done-t">Послание запечатано</h2>
       <p class="sub" id="dsub"></p>
       <div class="lrow"><input type="text" id="link" readonly aria-label="Ссылка на послание"><button class="sm g" id="copy">Копировать</button></div>
+      <button class="next big" id="tgshare" hidden>Отправить в Telegram</button>
+      <p class="lnote" id="payerr" hidden></p>
       <div class="acts"><button class="sm" id="open">Открыть как получатель</button><button class="sm" id="again">Новое послание</button></div>
       <p class="lnote">Ссылка открывается у всех, кому вы её отправите.</p>
     </div>
@@ -416,6 +419,12 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 {
 const $=i=>document.getElementById(i);
 const BASE='https://anpesetskaya.github.io/poslanie-bogov/';
+/* ---------- Telegram ---------- */
+const TGCFG={bot:'poslanie_bogov_bot',app:'',api:'',price:50}; // заполняется после создания бота
+const TG=window.Telegram?.WebApp;const inTG=!!(TG&&TG.initData);
+const linkOf=code=>inTG&&TGCFG.bot?`https://t.me/${TGCFG.bot}${TGCFG.app?'/'+TGCFG.app:''}?startapp=${code}`:BASE+'#'+code;
+const hap=k=>{try{k==='sel'?TG.HapticFeedback.selectionChanged():TG.HapticFeedback.impactOccurred(k||'light')}catch(e){}};
+let startParam=inTG?(TG.initDataUnsafe?.start_param||''):'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
@@ -579,7 +588,7 @@ window.claude?.hot?.snapshot?.(()=>S);
 
 const drawCar=()=>{$('car').innerHTML=G.map((g,i)=>`<button class="gc" data-g="${i}" aria-pressed="${i===S.g}" aria-label="${g.n}"><img src="${P}t-${g.id}.webp" alt=""></button>`).join('')};
 const markCar=()=>{$('car').querySelectorAll('.gc').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.g));$('gname').textContent=G[S.g].n;$('gdom').textContent=G[S.g].dom;theme(S.g);if(S.step===1)$('next').textContent=`Выбрать: ${G[S.g].n}`};
-const pickGod=i=>{S.g=(i+G.length)%G.length;passI=S.g;S.w=0;markCar();scLock=Date.now()+700;const b=$('car').children[S.g];b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});const[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(S.g)};
+const pickGod=i=>{hap('sel');S.g=(i+G.length)%G.length;passI=S.g;S.w=0;markCar();scLock=Date.now()+700;const b=$('car').children[S.g];b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});const[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(S.g)};
 $('car').addEventListener('click',e=>{const b=e.target.closest('.gc');if(b&&+b.dataset.g!==S.g)pickGod(+b.dataset.g)});
 let scT=0,scLock=0;
 const centered=()=>{const c=$('car'),r=c.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;[...c.children].forEach((b,i)=>{const q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-mid);if(d<bd){bd=d;best=i}});return best};
@@ -602,7 +611,7 @@ $('cart').addEventListener('change',e=>{S.cart=e.target.checked;$('bc').parentEl
 
 const sealIt=async()=>{const se=$('se');se.classList.remove('drop');void se.offsetWidth;se.classList.add('drop');
   $('dsub').textContent=`${S.to.trim()} получит послание ${G[S.g].gen}. Отправьте ссылку в личные сообщения.`;
-  $('link').value=BASE+'#'+encode(S);$('copy').textContent='Копировать';
+  $('link').value=linkOf(encode(S));$('copy').textContent='Копировать';hap('heavy');
   await wait(480);const[cx,cy]=ctr(se);fx.burst(cx,cy,70,6);flash();snd.stamp(S.g)};
 
 const NEXT=['','','Дальше','Дальше','Запечатать послание',''];
@@ -617,15 +626,28 @@ const go=(s,anim)=>{S.step=s;document.querySelectorAll('.pane').forEach(p=>p.hid
   if(s===3){lastBC='';drawBC(false)}
   if(s===4)drawWishes();
   if(s===5&&anim)sealIt();
-  if(s===5&&!anim){$('link').value=BASE+'#'+encode(S);$('dsub').textContent=`${S.to.trim()} получит послание ${G[S.g].gen}.`}
+  if(s===5&&!anim){$('link').value=linkOf(encode(S));$('dsub').textContent=`${S.to.trim()} получит послание ${G[S.g].gen}.`}
   if(anim&&s<5){snd.tap()}
+  if(inTG){if(s>0)TG.BackButton.show();else TG.BackButton.hide()}
+  if(s===4&&payable())$('next').textContent=`Запечатать · ${TGCFG.price} ⭐`;
   scrollTo(0,0)};
 $('begin').addEventListener('click',()=>{const[cx,cy]=ctr($('begin'));fx.burst(cx,cy,40,5);snd.sig(S.g);go(1,true)});
-$('next').addEventListener('click',()=>{if(S.step<5&&canGo())go(S.step+1,true)});
+const payable=()=>inTG&&TGCFG.api&&S.cart;
+let paying=false;
+const payThenSeal=async()=>{if(paying)return;paying=true;const err=$('payerr');err.hidden=true;$('next').disabled=true;
+  try{const r=await fetch(TGCFG.api+'/api/invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,code:encode(S),product:'premium'})});
+    const j=await r.json();if(!j.link)throw new Error(j.error||'no link');
+    TG.openInvoice(j.link,st=>{paying=false;$('next').disabled=false;
+      if(st==='paid'){go(5,true)}
+      else if(st!=='cancelled'){TG.showAlert?.('Оплата не прошла. Можно попробовать ещё раз или запечатать без картуша.')}
+    })}
+  catch(e){paying=false;$('next').disabled=false;TG.showAlert?.('Не получилось открыть оплату. Попробуйте ещё раз через минуту.')}};
+$('next').addEventListener('click',()=>{if(!(S.step<5&&canGo()))return;if(S.step===4&&payable()){payThenSeal();return}go(S.step+1,true)});
 $('back').addEventListener('click',()=>{if(S.step>0)go(S.step-1)});
 $('again').addEventListener('click',()=>go(0));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('link').value);$('copy').textContent='Скопировано'}catch(e){$('link').select();$('copy').textContent='Выделено'}});
 $('open').addEventListener('click',()=>{location.hash=encode(S)});
+$('tgshare').addEventListener('click',()=>{const l=linkOf(encode(S));const t=`${S.to.trim()}, тебе послание от ${G[S.g].gen} 𓋹 Сломай печать:`;TG.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(l)}&text=${encodeURIComponent(t)}`)});
 
 /* ---------- Открытка ---------- */
 const revealHTML=d=>{const g=G[d.g],wi=g.w[d.w],f=F[wi[1]];return `<div class="reveal">
@@ -662,10 +684,15 @@ $('seal').addEventListener('click',async()=>{
 });
 $('rev').addEventListener('click',e=>{if(e.target.id==='mine'){history.replaceState(null,'',location.pathname+location.search);route();go(0)}});
 
-const route=()=>{const d=decode(location.hash.slice(1));if(d){showCard(d)}else{$('card').hidden=true;$('make').hidden=false;$('snd').hidden=false;theme(S.g);fx.flies(ST==='gold'?40:16)}};
+const route=()=>{const d=decode(location.hash.slice(1)||startParam);startParam='';if(d){showCard(d)}else{$('card').hidden=true;$('make').hidden=false;$('snd').hidden=false;theme(S.g);fx.flies(ST==='gold'?40:16)}};
 addEventListener('hashchange',route);
 const away=()=>{const y=$('card').hidden?scrollY:$('card').scrollTop;document.querySelector('.tools').classList.toggle('away',y>40)};addEventListener('scroll',away,{passive:true});$('card').addEventListener('scroll',away,{passive:true});addEventListener('hashchange',()=>setTimeout(away,50));
 
+if(inTG){try{TG.ready();TG.expand();TG.setHeaderColor?.('#03050f');TG.setBackgroundColor?.('#03050f');TG.disableVerticalSwipes?.()}catch(e){}
+  TG.BackButton.onClick(()=>{if(!$('card').hidden){history.replaceState(null,'',location.pathname+location.search);route();go(0);return}if(S.step>0)go(S.step-1)});
+  if(TGCFG.bot){$('tgshare').hidden=false;$('open').hidden=true}
+  if(TGCFG.api)$('premPrice').innerHTML=`Премиум<br>${TGCFG.price} ⭐`;
+  document.documentElement.classList.add('tg')}
 const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;$('cart').checked=S.cart;drawCar();markCar();go(S.step||0);route()};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 }
