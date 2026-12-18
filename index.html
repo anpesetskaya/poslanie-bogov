@@ -445,7 +445,7 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 const $=i=>document.getElementById(i);
 const BASE='https://anpesetskaya.github.io/poslanie-bogov/';
 /* ---------- Telegram ---------- */
-const TGCFG={bot:'poslanie_bogov_bot',app:'',api:'',price:50}; // заполняется после создания бота
+const TGCFG={bot:'poslanie_bogov_bot',app:'',api:'https://poslanie-bogov.anpesetskaya.workers.dev',price:50}; // заполняется после создания бота
 const TG=window.Telegram?.WebApp;const inTG=!!(TG&&TG.initData);
 const linkOf=code=>inTG&&TGCFG.bot?`https://t.me/${TGCFG.bot}${TGCFG.app?'/'+TGCFG.app:''}?startapp=${code}`:BASE+'#'+code;
 const hap=k=>{try{k==='sel'?TG.HapticFeedback.selectionChanged():TG.HapticFeedback.impactOccurred(k||'light')}catch(e){}};
