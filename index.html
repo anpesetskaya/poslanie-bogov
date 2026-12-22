@@ -543,7 +543,7 @@ t:{w:46,p:[['M5 96C5 74 41 74 41 96Z',1]]}
 };
 const glyphSVG=(keys,cls,glow)=>{let x=0;const parts=keys.map(k=>{const g=GL[k];const s=`<g transform="translate(${x} 0)">${g.p.map(([d,f])=>(glow?`<path class="gl" pathLength="1" d="${d}"/>`:'')+`<path class="${f?'gf':'gs'}" pathLength="1" d="${d}"/>`).join('')}</g>`;x+=g.w+14;return s}).join('');return `<svg class="${cls}" viewBox="-8 -4 ${x} 108" aria-hidden="true">${parts}</svg>`};
 const quads=t=>t.split(' ').map(q=>{const r=q.split('/');return `<span class="q r${r.length}">${r.map(x=>`<span>${x}</span>`).join('')}</span>`}).join('');
-const inscr=(d,cls)=>{const n=NM[d.g][0];const nm=d.cart?nameGlyphs(d.to):[];const l2=FORM.h+(nm.length?' 𓈖 '+nm.join(' '):'');const a=n.split(' ').length,b=l2.split(' ').length;return `<div class="${cls}" style="--n:${Math.max(a,b)}"><div class="ln">${quads(n)}</div><div class="ln">${quads(l2)}</div></div>`};
+const inscr=(d,cls)=>{const n=NM[d.g][0];const nm0=d.cart?nameGlyphs(d.to):[],nm=nm0.length?[...nm0,detG(d.fem)]:nm0;const l2=FORM.h+(nm.length?' 𓈖 '+nm.join(' '):'');const a=n.split(' ').length,b=l2.split(' ').length;return `<div class="${cls}" style="--n:${Math.max(a,b)}"><div class="ln">${quads(n)}</div><div class="ln">${quads(l2)}</div></div>`};
 const fitIns=(el,maxPx,frac)=>{if(!el)return;const run=()=>{const maxW=Math.min(innerWidth*frac,el.parentElement.clientWidth||innerWidth);el.style.fontSize=maxPx+'px';const w=Math.max(...[...el.querySelectorAll('.ln')].map(l=>l.scrollWidth));if(w>maxW)el.style.fontSize=(maxPx*maxW/w).toFixed(1)+'px'};run();document.fonts?.ready?.then(run)};
 addEventListener('resize',()=>{fitIns(document.querySelector('.spellh'),96,.88);document.querySelectorAll('.glyphs').forEach(g=>fitIns(g,44,.8))});
 const GTR={'𓄿':'ꜣ','𓃀':'b','𓎼':'g','𓂧':'d','𓇋':'j','𓍯':'wꜣ','𓆓':'ḏ','𓊃':'z','𓎡':'k','𓃭':'rw','𓅓':'m','𓈖':'n','𓊪':'p','𓂋':'r','𓋴':'s','𓏏':'t','𓅱':'w','𓆑':'f','𓐍':'ḫ','𓍿':'ṯ','𓈙':'š','𓏭':'y','𓉔':'h','𓈎':'q','𓋹':'ꜥnḫ'};
@@ -664,12 +664,13 @@ const drawWishes=()=>{const g=G[S.g];$('wtitle').textContent=`Что пожел�
 $('wishes').addEventListener('click',e=>{const b=e.target.closest('.wc');if(!b)return;S.w=+b.dataset.w;$('wishes').querySelectorAll('.wc').forEach((x,i)=>x.setAttribute('aria-pressed',i===S.w));const r=b.getBoundingClientRect();fx.burst(r.left+24,r.top+r.height/2,16,3);snd.tap()});
 
 let lastBC='';
-const drawBC=sp=>{const a=nameGlyphs(S.to),k=a.join('');if(k===lastBC)return;const keep=lastBC&&k.startsWith(lastBC)?[...lastBC].length:0;lastBC=k;$('bc').innerHTML=a.map((c,i)=>`<span style="animation-delay:${i<keep?'-1s':((i-keep)*.08).toFixed(2)+'s'}">${c}</span>`).join('');if(sp){const r=$('bc').getBoundingClientRect();for(let i=0;i<8;i++)fx.spark(r.right-20,r.top+Math.random()*r.height)}};
+const detG=f=>f?'𓁐':'𓀀';
+const drawBC=sp=>{const n0=nameGlyphs(S.to),a=n0.length?[...n0,detG(S.fem)]:n0,k=a.join('');if(k===lastBC)return;const keep=lastBC&&k.startsWith(lastBC)?[...lastBC].length:0;lastBC=k;$('bc').innerHTML=a.map((c,i)=>`<span style="animation-delay:${i<keep?'-1s':((i-keep)*.08).toFixed(2)+'s'}">${c}</span>`).join('');if(sp){const r=$('bc').getBoundingClientRect();for(let i=0;i<8;i++)fx.spark(r.right-20,r.top+Math.random()*r.height)}};
 const canGo=()=>!(S.step===2&&!S.from.trim())&&!(S.step===3&&!S.to.trim());
 const MALE_A=new Set('никита илья фома лука кузьма савва миша дима лёша леша паша гоша вова ваня петя коля толя федя серёжа сережа гриша лёва лева слава вася юра костя митя сеня стёпа степа тёма тема жора боря гена рома тима женя саша валя'.split(' '));
 const guessFem=n=>{const w=String(n).trim().toLowerCase().split(/\s+/)[0]||'';if(!w)return S.fem;if(MALE_A.has(w))return w==='саша'||w==='женя'||w==='валя'?S.fem:false;if(['любовь','нинель','адель','асель','юдифь'].includes(w))return true;return /[ая]$/.test(w)||/^[a-z]+a$/.test(w)};
 let sexSet=false;const markSex=()=>document.querySelectorAll('.sx').forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.f===1)===S.fem));
-document.querySelector('.sex').addEventListener('click',e=>{const b=e.target.closest('.sx');if(!b)return;S.fem=b.dataset.f==='1';sexSet=true;markSex();snd.tap()});
+document.querySelector('.sex').addEventListener('click',e=>{const b=e.target.closest('.sx');if(!b)return;S.fem=b.dataset.f==='1';sexSet=true;markSex();drawBC(true);snd.tap()});
 $('to').addEventListener('input',e=>{S.to=e.target.value;if(!sexSet){S.fem=guessFem(S.to);markSex()}drawBC(true);$('next').disabled=!canGo()});
 $('from').addEventListener('input',e=>{S.from=e.target.value;$('next').disabled=!canGo()});
 ['to','from'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&canGo()){e.preventDefault();go(S.step+1,true)}}));
