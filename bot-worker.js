@@ -1,8 +1,8 @@
-// Послание от древних богов: сервер бота. Секреты в Settings: BOT_TOKEN, SETUP_KEY. Переменная: APP_LINK
-const P = {premium: {title: 'Премиум-печать', description: 'Имя получателя иероглифами в царском картуше', amount: 50}};
+// Послание от древних богов: сервер бота. Секрет в Settings: BOT_TOKEN. Переменная: APP_LINK
+const P = {premium: {title: 'Премиум-печать', description: 'Имя получателя иероглифами в египетском пожелании', amount: 50}};
 const CORS = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type'};
 const json = (o, s = 200) => new Response(JSON.stringify(o), {status: s, headers: {'Content-Type': 'application/json', ...CORS}});
-const RE = /^c-[0-6][0-2][01]-[0-9a-f]{0,96}-[0-9a-f]{0,96}$/;
+const RE = /^c-[0-9a-e][0-2][0-3]-[0-9a-f]{0,96}-[0-9a-f]{0,96}$/;
 const HELP = '𓋹 Как отправить послание:\n1. Нажмите «Создать послание» внизу.\n2. Выберите бога, впишите имена и пожелание.\n3. Сломайте печать и отправьте ссылку близкому.\n\nКоманды:\n/start — начать\n/help — помощь\n/terms — условия\n/paysupport — помощь с оплатой';
 async function tg(env, m, b) {
 const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${m}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)});
@@ -13,6 +13,7 @@ const key = await crypto.subtle.importKey('raw', k, {name: 'HMAC', hash: 'SHA-25
 return new Uint8Array(await crypto.subtle.sign('HMAC', key, typeof d === 'string' ? new TextEncoder().encode(d) : d));
 }
 const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+const wsec = async env => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('wh' + env.BOT_TOKEN)))).slice(0, 48);
 async function checkInit(s, token) {
 if (!s) return null;
 const p = new URLSearchParams(s);
@@ -54,7 +55,7 @@ await tg(env, 'sendMessage', {chat_id: chat, text: 'Если с оплатой �
 return;
 }
 if (t.startsWith('/terms')) {
-await tg(env, 'sendMessage', {chat_id: chat, text: 'Премиум-печать — цифровая услуга: имя получателя иероглифами в картуше на открытке. Оплата в Telegram Stars. Если открытка не сформировалась, напишите /paysupport — вернём звёзды.'});
+await tg(env, 'sendMessage', {chat_id: chat, text: 'Премиум-печать — цифровая услуга: имя получателя иероглифами в египетском пожелании на открытке. Оплата в Telegram Stars. Если открытка не сформировалась, напишите /paysupport — вернём звёзды.'});
 return;
 }
 await tg(env, 'sendMessage', {chat_id: chat, text: HELP, reply_markup: {inline_keyboard: [[{text: '𓋹 Создать послание', url: env.APP_LINK}]]}});
@@ -75,13 +76,12 @@ if (!r.ok) return json({error: r.description || 'telegram'}, 502);
 return json({link: r.result});
 }
 if (url.pathname === '/tg' && req.method === 'POST') {
-if (req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.SETUP_KEY) return new Response('forbidden', {status: 403});
+if (req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== await wsec(env)) return new Response('forbidden', {status: 403});
 try { await onUpdate(env, await req.json()); } catch (e) { console.log('ERR', e.stack || e); }
 return new Response('ok');
 }
 if (url.pathname === '/setup') {
-if (url.searchParams.get('key') !== env.SETUP_KEY) return new Response('forbidden', {status: 403});
-const a = await tg(env, 'setWebhook', {url: url.origin + '/tg', secret_token: env.SETUP_KEY, allowed_updates: ['message', 'pre_checkout_query'], drop_pending_updates: true});
+const a = await tg(env, 'setWebhook', {url: url.origin + '/tg', secret_token: await wsec(env), allowed_updates: ['message', 'pre_checkout_query'], drop_pending_updates: true});
 const c = await tg(env, 'setMyCommands', {commands: [{command: 'start', description: 'Отправить послание от богов'}, {command: 'help', description: 'Как это работает'}, {command: 'terms', description: 'Условия'}, {command: 'paysupport', description: 'Помощь с оплатой'}]});
 return json({webhook: a, commands: c});
 }

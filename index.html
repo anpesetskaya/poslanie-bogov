@@ -188,17 +188,17 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
     <div class="pane" data-s="3" hidden>
       <div class="who"><img class="ava" alt=""></div>
       <h2>Кому оно?</h2>
-      <p class="sub">Имя получателя боги запишут иероглифами в царском картуше, как у фараонов.</p>
+      <p class="sub">Бог обратится к получателю по имени, а в премиум-версии впишет имя иероглифами в египетское пожелание.</p>
       <div class="one"><input type="text" id="to" maxlength="24" autocomplete="off" value="Маша" aria-label="Имя получателя" placeholder="Имя получателя"></div>
+      <div class="sex" role="group" aria-label="Как обращаться"><button type="button" class="sx" data-f="1">Ей</button><button type="button" class="sx" data-f="0">Ему</button></div>
       <div class="bigc"><div class="bc hg" id="bc"></div></div>
-      <label class="prem"><input type="checkbox" id="cart" checked><span>Записать имя в картуше</span><em id="premPrice">Премиум,<br>99 ₽ в боевой версии</em></label>
+      <label class="prem"><input type="checkbox" id="cart" checked><span>Вписать имя иероглифами</span><em id="premPrice">Премиум,<br>99 ₽ в боевой версии</em></label>
     </div>
     <div class="pane" data-s="4" hidden>
       <div class="who"><img class="ava" alt=""></div>
       <h2 id="wtitle"></h2>
       <p class="sub" id="wfor"></p>
       <div class="wishes" id="wishes"></div>
-      <p class="note">Египетские фразы — черновик, перед запуском их нужно сверить с египтологом.</p>
     </div>
     <div class="pane" data-s="5" hidden>
       <div class="sbox"><img class="sc a-scroll" alt="Свиток"><img class="se a-seal" id="se" alt=""></div>
@@ -361,6 +361,12 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 /* фон: приглушённый */
 [data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 35%,rgba(2,4,14,.45),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-tall.webp) center bottom/cover no-repeat,#03050f}
 @media(min-aspect-ratio:1/1){[data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 40%,rgba(2,4,14,.4),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-wide.webp) center/cover no-repeat,#03050f}}
+/* обращение: ей / ему */
+.sex{display:flex;gap:8px;justify-content:center;margin:12px auto 0}
+.sx{font:600 16px Manrope,system-ui,sans-serif;padding:8px 22px;border-radius:999px;cursor:pointer;background:rgba(8,10,22,.55);color:color-mix(in srgb,var(--acc) 85%,#fff);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);transition:border-color .2s,box-shadow .2s,background .2s}
+.sx[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,rgba(8,10,22,.7));box-shadow:var(--glow)}
+.sx{min-height:44px;min-width:76px}
+@media(max-height:720px){.sex{margin-top:6px}.sx{min-height:40px;padding:6px 18px}.pane[data-s="3"] .bigc{margin:6px auto 2px!important;min-height:56px!important}.pane[data-s="3"] .bc{font-size:24px!important;padding:6px 24px 6px 18px!important}.pane[data-s="3"] .who{display:none}.pane[data-s="3"] .prem{margin-top:8px!important;padding:10px 14px!important}}
 /* ===== Единая система =====
    1) свечение --glow только у активного/главного: главные кнопки, выбранный бог, выбранное пожелание, поле в фокусе, картуш, печать, портрет
    2) рамки везде 1px, цвет акцента; узоров нет
@@ -457,48 +463,75 @@ const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+
 /* ---------- Боги: пигмент, голос ---------- */
 // mode: hijaz (D Eb F# G A Bb C) или phrygian (D Eb F G A Bb C)
 const G=[
-{id:'ra',n:'Ра',gen:'бога Ра',dom:'Солнце, сила и удача',acc:'#d9a441',dk:'#3b2a10',v:{ins:'harp',mode:'hijaz',m:[0,2,4,5,4,7],perc:'drum',low:0},w:[
-['Пусть каждый день нового года начинается с солнца, а все дела горят в руках.','B'],
-['Я, Ра, каждое утро буду подниматься над горизонтом ради тебя. Пусть этот год будет таким же ярким.','C'],
-['Сил, энергии и удачи: столько, сколько солнца над Египтом.','A']]},
-{id:'hathor',n:'Хатхор',gen:'богини Хатхор',dom:'Любовь, радость и музыка',acc:'#c0603f',dk:'#3a1a12',v:{ins:'harp',mode:'phrygian',m:[4,3,2,1,0,2],perc:'sistrum',low:0},w:[
-['Пусть новый год будет полон любви, музыки и танцев до рассвета.','C'],
-['Хатхор дарит тебе красоту, радость и людей, рядом с которыми тепло.','A'],
-['Пусть сердце поёт, а рядом всегда будут те, кого ты любишь.','B']]},
-{id:'bes',n:'Бес',gen:'бога Беса',dom:'Дом, семья и веселье',acc:'#7fa57f',dk:'#18281c',v:{ins:'flute',mode:'hijaz',m:[0,1,2,1,0,4],perc:'drums',low:0},w:[
-['Бес охраняет твой дом: пусть в нём будут смех, уют и полный стол.','A'],
-['Бес стоит на страже твоего порога: ни одна беда не войдёт в твой дом.','C'],
-['Крепкого сна, спокойных ночей и большой дружной семьи.','B']]},
-{id:'thoth',n:'Тот',gen:'бога Тота',dom:'Мудрость, учёба и работа',acc:'#6f93c9',dk:'#111d33',v:{ins:'flute',mode:'phrygian',m:[0,4,3,1,0,-2],perc:null,low:-7},w:[
-['Тот записал в свиток судьбы: новый год станет годом твоих побед и открытий.','B'],
-['Мудрости в решениях, удачи в работе и знаний, которые приносят доход.','C'],
-['Пусть экзамены сдаются, проекты сходятся, а идеи приходят вовремя.','A']]},
-{id:'isis',n:'Исида',gen:'богини Исиды',dom:'Здоровье, защита и семья',acc:'#8fb2ad',dk:'#16262a',v:{ins:'harp',mode:'phrygian',m:[7,5,4,2,1,0],perc:'sistrum',low:0},w:[
-['Исида укрывает тебя крыльями: здоровья тебе и всем твоим близким.','A'],
-['Пусть дом будет крепким, семья — счастливой, а сердце — спокойным.','C'],
-['Пусть каждое желание, загаданное в эту ночь, сбудется.','B']]},
-{id:'renen',n:'Рененутет',gen:'богини Рененутет',dom:'Деньги и достаток',acc:'#d8c29a',dk:'#2f2716',v:{ins:'harp',mode:'hijaz',m:[0,2,3,4,7,4],perc:'sistrum',low:0},w:[
-['Рененутет дарит богатый урожай: денег, удачи и полные закрома.','C'],
-['Пусть доходы растут, как хлеба на берегах Нила после разлива.','B'],
-['Достатка без забот и подарков без повода весь год.','A']]},
-{id:'anubis',n:'Анубис',gen:'бога Анубиса',dom:'Защита и верный путь',acc:'#b98b3e',dk:'#16120e',v:{ins:'flute',mode:'hijaz',m:[0,1,0,-3,-4,0],perc:'heart',low:-12},w:[
-['Анубис взвесил твоё сердце: оно легче пера Маат. Входи в новый год с чистой душой.','C'],
-['Анубис провожает твой старый год и уносит с собой всё тяжёлое.','B'],
-['Анубис хранит твой путь: пусть каждая дорога нового года ведёт к хорошему.','A']]}
+{id:'ra',n:'Ра',gen:'бога Ра',dom:'Солнце, творение, миропорядок',acc:'#d9a441',dk:'#3b2a10',v:{ins:'harp',mode:'hijaz',m:[0,2,4,5,4,7],perc:'drum',low:0},w:[
+['Пусть каждый твой день будет наполнен радостью и теплом, мое дитя.'],
+['Я буду освещать твой путь каждый день, сжигая все твои страхи и тревоги, мое дитя.'],
+['Как я возрождаюсь каждое утро на восточном горизонте, так и ты будешь всегда находить силы начинать все заново, мое дитя.']]},
+{id:'hathor',n:'Хатхор',f:1,gen:'богини Хатхор',dom:'Радость, любовь, музыка',acc:'#c0603f',dk:'#3a1a12',v:{ins:'harp',mode:'phrygian',m:[4,3,2,1,0,2],perc:'sistrum',low:0},w:[
+['Пусть музыка и смех всегда будут в твоей жизни, мое дитя.'],
+['Я укрою тебя ветвями своего священного дерева в знойный день и дам испить прохладной воды, мое дитя.'],
+['Пусть твое сердце всегда знает любовь и нежность, а в глазах отражается красота этого мира, мое дитя.']]},
+{id:'bes',n:'Бэс',gen:'бога Бэса',dom:'Домашний очаг, веселье, защита',acc:'#7fa57f',dk:'#18281c',v:{ins:'flute',mode:'hijaz',m:[0,1,2,1,0,4],perc:'drums',low:0},w:[
+['Я буду бить в свой бубен и танцевать у твоего порога, отгоняя прочь злых духов и ночные кошмары, мое дитя.'],
+['Пусть в твоем доме всегда звучит беззаботный смех, а невзгоды обходят твой очаг стороной, мое дитя.'],
+['Не принимай беды слишком серьезно, я всегда напомню тебе, как улыбнуться даже в самый хмурый день, мое дитя.']]},
+{id:'thoth',n:'Джехути',aka:'Тот',gen:'бога Джехути',dom:'Мудрость, письмо, время',acc:'#6f93c9',dk:'#111d33',v:{ins:'flute',mode:'phrygian',m:[0,4,3,1,0,-2],perc:null,low:-7},w:[
+['Пусть слово твое всегда будет точным, а разум — ясным и острым, как калам писца, мое дитя.'],
+['Я открою для тебя тайные свитки знаний, чтобы ни одна загадка жизни не поставила тебя в тупик, мое дитя.'],
+['Пусть каждый отсчитанный мной год твоей жизни приносит тебе глубокую мудрость, мое дитя.']]},
+{id:'isis',n:'Исида',f:1,gen:'богини Исиды',dom:'Магия, материнство, мудрость',acc:'#8fb2ad',dk:'#16262a',v:{ins:'harp',mode:'phrygian',m:[7,5,4,2,1,0],perc:'sistrum',low:0},w:[
+['Я укрою тебя своими крыльями от любого зла и отведу беду заклинанием, известным лишь мне одной, мое дитя.'],
+['Пусть твоя любовь будет такой же сильной и верной, чтобы она могла творить настоящие чудеса и исцелять сердца, мое дитя.'],
+['В самую темную ночь я стану твоей путеводной звездой Сопдет (Сириус) и помогу собрать воедино все, что казалось разбитым, мое дитя.']]},
+{id:'renen',n:'Рененутет',f:1,gen:'богини Рененутет',dom:'Урожай, изобилие, судьба',acc:'#d8c29a',dk:'#2f2716',v:{ins:'harp',mode:'hijaz',m:[0,2,3,4,7,4],perc:'sistrum',low:0},w:[
+['Пусть твои сундуки никогда не пустеют, а каждый твой труд приносит щедрые золотые всходы, мое дитя.'],
+['Я стану вокруг тела твоего защитой, укрывая от нужды и голода, мое дитя.'],
+['Пусть в твою жизнь будет вплетено множество добрых даров, мое дитя.']]},
+{id:'anubis',n:'Анубис',gen:'бога Анубиса',dom:'Покой, точность, таинственность',acc:'#b98b3e',dk:'#16120e',v:{ins:'flute',mode:'hijaz',m:[0,1,0,-3,-4,0],perc:'heart',low:-12},w:[
+['Пусть ни одна тень не пугает тебя в темные времена, мое дитя.'],
+['Я сберегу от тлена и забвения все, что дорого твоему сердцу, мое дитя.'],
+['Пусть в час любых испытаний твое сердце остается легким, мое дитя.']]},
+{id:'seth',n:'Сетх',gen:'бога Сетха',dom:'Сила, защита, власть',acc:'#c4553a',dk:'#2e120c',v:{ins:'flute',mode:'hijaz',m:[0,1,4,1,0,-1],perc:'drum',low:-5},w:[
+['Пусть будет крепка твоя воля и пусть ни одно несчастье не будет иметь власти над тобой, мое дитя.'],
+['Я поражу любого врага, что посмеет преградить тебе собственный путь, мое дитя.'],
+['Не отступай перед трудностями, твоя сила велика, мое дитя.']]},
+{id:'sekhmet',n:'Сехмет',f:1,gen:'богини Сехмет',dom:'Исцеление, защита, могущество',acc:'#d9603b',dk:'#331208',v:{ins:'harp',mode:'phrygian',m:[7,4,3,1,0,1],perc:'drum',low:0},w:[
+['Пусть пламя испепелит любую болезнь, которая решит коснуться тебя, мое дитя.'],
+['Я дарую тебе отвагу и могущество, чтобы ты мог защитить себя и тех, кого любишь, мое дитя.','Я дарую тебе отвагу и могущество, чтобы ты могла защитить себя и тех, кого любишь, мое дитя.'],
+['Пусть в твоей жизни любые раны затягиваются без следа, мое дитя.']]},
+{id:'sobek',n:'Себек',gen:'бога Себека',dom:'Глубина, плодородие, мощь',acc:'#6fa37a',dk:'#0f2418',v:{ins:'flute',mode:'phrygian',m:[0,-2,0,3,1,0],perc:'drums',low:-7},w:[
+['Пусть твоя жизненная сила разливается так же широко и щедро, как воды великого Нила, мое дитя.'],
+['Я дарую тебе стремительность и мощь, чтобы ты легко преодолевал любые бурные течения судьбы, мое дитя.','Я дарую тебе стремительность и мощь, чтобы ты легко преодолевала любые бурные течения судьбы, мое дитя.'],
+['Пусть твои планы всегда дают богатые ростки, орошенные моей живительной силой, мое дитя.']]},
+{id:'amun',n:'Амон',gen:'бога Амона',dom:'Тайна, власть, умиротворение',acc:'#6b8fdc',dk:'#0e1834',v:{ins:'harp',mode:'hijaz',m:[0,4,7,4,5,0],perc:null,low:-5},w:[
+['Как невидимый ветер наполняет паруса кораблей, так и моя незримая поддержка будет вести тебя к великим целям, мое дитя.'],
+['Я укрою твои самые сокровенные мечты от завистливых глаз, пока не придет час им сбыться, мое дитя.'],
+['Пусть твое сердце будет непоколебимо, словно древние колонны Карнака, возвышающиеся над временем, мое дитя.']]},
+{id:'khonsu',n:'Хонсу',gen:'бога Хонсу',dom:'Путешествие, загадочность, юность',acc:'#b7c4dd',dk:'#141a2e',v:{ins:'harp',mode:'phrygian',m:[7,5,3,2,0,3],perc:'sistrum',low:0},w:[
+['Пусть мой лунный свет всегда освещает тебе дорогу в ночи, где бы ты ни странствовал, мое дитя.','Пусть мой лунный свет всегда освещает тебе дорогу в ночи, где бы ты ни странствовала, мое дитя.'],
+['Я буду исцелять твою усталость ночной прохладой и даровать спокойные сны, мое дитя.'],
+['Пусть каждый новый лунный цикл приносит в твою жизнь обновление и добрые перемены, мое дитя.']]},
+{id:'wepwawet',n:'Упуаут',gen:'бога Упуаута',dom:'Новый путь, победа, сила',acc:'#b0b8c4',dk:'#1a1e24',v:{ins:'flute',mode:'hijaz',m:[0,4,5,7,5,4],perc:'drum',low:0},w:[
+['Я пойду впереди тебя, открывая все запертые двери на твоем пути, мое дитя.'],
+['Пусть перед тобой всегда открываются новые горизонты, а страх перед неизвестностью никогда не останавливает твой шаг, мое дитя.'],
+['В любой битве я приведу тебя к верной победе и укажу безопасную тропу домой, мое дитя.']]},
+{id:'osiris',n:'Осирис',gen:'бога Осириса',dom:'Возрождение, вечность, плодородие',acc:'#5faa7a',dk:'#0f2219',v:{ins:'harp',mode:'hijaz',m:[0,1,4,5,4,0],perc:'heart',low:-7},w:[
+['Как зерно прорастает сквозь темную землю к свету, так и ты всегда найдешь силы возрождаться после любых потерь, мое дитя.'],
+['Пусть в твоем сердце всегда царит покой, неподвластный суете и страхам этого мира, мое дитя.'],
+['Пусть все, к чему ты прикасаешься, растет и процветает, мое дитя.']]},
+{id:'nephthys',n:'Нефтида',f:1,gen:'богини Нефтиды',dom:'Покой, защита, магия',acc:'#9c8bd0',dk:'#1a1530',v:{ins:'harp',mode:'phrygian',m:[5,3,1,0,1,-2],perc:'sistrum',low:0},w:[
+['Я встану за твоим плечом в час печали, чтобы помочь выплакать всю боль, мое дитя.'],
+['Пусть в твоем доме всегда хранится покой, а мои крылья оберегают твой сон от любых тревог, мое дитя.'],
+['Даже когда кажется, что ты совсем один в сумерках, помни — моя верная поддержка всегда рядом, в тени и тишине, мое дитя.','Даже когда кажется, что ты совсем одна в сумерках, помни — моя верная поддержка всегда рядом, в тени и тишине, мое дитя.']]}
 ];
+// Порядок в карусели — как в списке Екатерины
+const ORDER=[0,7,6,5,1,8,3,2,9,10,11,12,13,4,14];
 const NM=[
-['𓂋/𓂝 𓇳','rꜥ','𓎟 𓊪/𓏏 𓇯','nb pt','владыка неба'],
-['𓉡','ḥwt-ḥr','𓎟/𓏏 𓊪/𓏏 𓇯','nbt pt','владычица неба'],
-['𓃀/𓋴 𓀭','bs','𓊹 𓉻','nṯr ꜥꜣ','великий бог'],
-['𓅝','ḏḥwtj','𓎟 𓊹 𓌃','nb mdw-nṯr','владыка божественных слов'],
-['𓊨/𓏏 𓁐','ꜣst','𓅐/𓏏 𓊹','mwt nṯr','мать бога'],
-['𓂋/𓈖/𓈖 𓅱 𓏏/𓏏 𓆗','rnnwtt','𓊹/𓏏 𓉻/𓏏','nṯrt ꜥꜣt','великая богиня'],
-['𓇋 𓈖/𓊪 𓅱 𓃣','jnpw','𓎟 𓂦/𓂋 𓇾','nb tꜣ-ḏsr','владыка священной земли']];
-const F={
-A:{h:'𓋹 𓍑 𓋴',g:['ankh','wedja','seneb'],tr:'ꜥnḫ wḏꜣ snb',ru:'Жизнь, процветание, здоровье!'},
-B:{h:'𓄋/𓏏 𓆳 𓏏/𓇳 𓄤 𓂋/𓏏',g:['wp','rnpt','nfr','t'],tr:'wpt rnpt nfrt',ru:'Доброго открытия года!'},
-C:{h:'𓆳 𓏏/𓇳 𓄤 𓂋/𓏏',g:['rnpt','nfr','t'],tr:'rnpt nfrt',ru:'Прекрасного года!'}
-};
+['𓂋/𓂝 𓇳','rꜥ'],['𓉡','ḥwt-ḥr'],['𓃀/𓋴 𓀭','bs'],['𓅝','ḏḥwtj'],['𓊨/𓏏 𓁐','ꜣst'],['𓂋/𓈖/𓈖 𓅱 𓏏/𓏏 𓆗','rnnwtt'],['𓇋 𓈖/𓊪 𓅱 𓃣','jnpw'],
+['𓋴 𓏏/𓐍 𓃩','stḫ'],['𓋴/𓐍 𓅓 𓏏 𓆗','sḫmt'],['𓋴 𓃀 𓎡 𓆋','sbk'],['𓇋 𓏠/𓈖 𓀭','jmn'],['𓐍/𓈖 𓋴 𓅱 𓀭','ḫnsw'],['𓃧','wp-wꜣwt'],['𓊨 𓁹 𓀭','wsjr'],['𓉠','nbt-ḥwt']];
+const FORM={h:'𓄋 𓆳 𓄤',tr:'wp rnpt nfrt',ru:'Да откроет счастливый Новый год'};
+const gname=g=>g.aka?`${g.n} (${g.aka})`:g.n;
+const wishText=(g,w,fem)=>{const x=g.w[w]||g.w[0];return fem&&x[1]?x[1]:x[0]};
 const GL={
 ankh:{w:60,p:[['M30 42C12 36 12 4 30 4C48 4 48 36 30 42Z',0],['M8 48H52',0],['M30 46V96',0]]},
 wedja:{w:50,p:[['M16 8H34',0],['M25 8V80',0],['M10 30C4 52 22 62 42 46',0],['M12 82H38L33 95H17Z',1]]},
@@ -510,19 +543,22 @@ t:{w:46,p:[['M5 96C5 74 41 74 41 96Z',1]]}
 };
 const glyphSVG=(keys,cls,glow)=>{let x=0;const parts=keys.map(k=>{const g=GL[k];const s=`<g transform="translate(${x} 0)">${g.p.map(([d,f])=>(glow?`<path class="gl" pathLength="1" d="${d}"/>`:'')+`<path class="${f?'gf':'gs'}" pathLength="1" d="${d}"/>`).join('')}</g>`;x+=g.w+14;return s}).join('');return `<svg class="${cls}" viewBox="-8 -4 ${x} 108" aria-hidden="true">${parts}</svg>`};
 const quads=t=>t.split(' ').map(q=>{const r=q.split('/');return `<span class="q r${r.length}">${r.map(x=>`<span>${x}</span>`).join('')}</span>`}).join('');
-const inscr=(d,cls)=>{const n=NM[d.g],f=F[G[d.g].w[d.w][1]];const a=n[0].split(' ').length+n[2].split(' ').length+.4,b=f.h.split(' ').length;return `<div class="${cls}" style="--n:${Math.max(a,b)}"><div class="ln">${quads(n[0])}<i class="sep"></i>${quads(n[2])}</div><div class="ln">${quads(f.h)}</div></div>`};
+const inscr=(d,cls)=>{const n=NM[d.g][0];const nm=d.cart?nameGlyphs(d.to):[];const l2=FORM.h+(nm.length?' 𓈖 '+nm.join(' '):'');const a=n.split(' ').length,b=l2.split(' ').length;return `<div class="${cls}" style="--n:${Math.max(a,b)}"><div class="ln">${quads(n)}</div><div class="ln">${quads(l2)}</div></div>`};
 const fitIns=(el,maxPx,frac)=>{if(!el)return;const run=()=>{const maxW=Math.min(innerWidth*frac,el.parentElement.clientWidth||innerWidth);el.style.fontSize=maxPx+'px';const w=Math.max(...[...el.querySelectorAll('.ln')].map(l=>l.scrollWidth));if(w>maxW)el.style.fontSize=(maxPx*maxW/w).toFixed(1)+'px'};run();document.fonts?.ready?.then(run)};
 addEventListener('resize',()=>{fitIns(document.querySelector('.spellh'),96,.88);document.querySelectorAll('.glyphs').forEach(g=>fitIns(g,44,.8))});
-const inscrTr=d=>NM[d.g][1]+' '+NM[d.g][3]+' · '+F[G[d.g].w[d.w][1]].tr;
-const inscrRu=d=>`${G[d.g].n}, ${NM[d.g][4]}: «${F[G[d.g].w[d.w][1]].ru.replace(/!$/,'')}»`;
-const M={а:'𓄿',б:'𓃀',в:'𓆑',г:'𓎼',д:'𓂧',е:'𓇋',ё:'𓇋𓅱',ж:'𓆓',з:'𓊃',и:'𓇋',й:'𓇌',к:'𓎡',л:'𓃭',м:'𓅓',н:'𓈖',о:'𓅱',п:'𓊪',р:'𓂋',с:'𓋴',т:'𓏏',у:'𓅱',ф:'𓆑',х:'𓐍',ц:'𓏏𓋴',ч:'𓍿',ш:'𓈙',щ:'𓈙',ы:'𓇌',э:'𓇋',ю:'𓇌𓅱',я:'𓇌𓄿',
-a:'𓄿',b:'𓃀',c:'𓎡',d:'𓂧',e:'𓇋',f:'𓆑',g:'𓎼',h:'𓉔',i:'𓇋',j:'𓆓',k:'𓎡',l:'𓃭',m:'𓅓',n:'𓈖',o:'𓅱',p:'𓊪',q:'𓈎',r:'𓂋',s:'𓋴',t:'𓏏',u:'𓅱',v:'𓆑',w:'𓅱',x:'𓎡𓋴',y:'𓇌',z:'𓊃'};
-const nameGlyphs=n=>{const a=[...String(n).toLowerCase()].flatMap(c=>[...(M[c]||'')]).slice(0,10);return a.length?a:['𓋹']};
+const GTR={'𓄿':'ꜣ','𓃀':'b','𓎼':'g','𓂧':'d','𓇋':'j','𓍯':'wꜣ','𓆓':'ḏ','𓊃':'z','𓎡':'k','𓃭':'rw','𓅓':'m','𓈖':'n','𓊪':'p','𓂋':'r','𓋴':'s','𓏏':'t','𓅱':'w','𓆑':'f','𓐍':'ḫ','𓍿':'ṯ','𓈙':'š','𓏭':'y','𓉔':'h','𓈎':'q','𓋹':'ꜥnḫ'};
+const nameTr=n=>nameGlyphs(n).map(c=>GTR[c]||'').join('').replace(/jj/g,'y');
+const inscrTr=d=>NM[d.g][1]+' · '+FORM.tr+(d.cart?' n '+nameTr(d.to):'');
+const inscrRu=d=>`${G[d.g].n}: «${FORM.ru}${d.cart?` для тебя, ${(d.to||'').trim()}`:''}»`;
+const M={а:'𓄿',б:'𓃀',в:'𓃀',г:'𓎼',д:'𓂧',е:'',ё:'𓇋𓇋𓍯',ж:'𓆓',з:'𓊃',и:'𓇋',й:'𓇋𓇋',к:'𓎡',л:'𓃭',м:'𓅓',н:'𓈖',о:'𓍯',п:'𓊪',р:'𓂋',с:'𓋴',т:'𓏏',у:'𓅱',ф:'𓆑',х:'𓐍',ц:'𓏏𓋴',ч:'𓍿',ш:'𓈙',щ:'𓈙𓍿',ъ:'',ы:'𓏭',ь:'',э:'𓇋',ю:'𓇋𓇋𓅱',я:'𓇋𓇋𓄿',
+a:'𓄿',b:'𓃀',c:'𓎡',d:'𓂧',e:'',f:'𓆑',g:'𓎼',h:'𓉔',i:'𓇋',j:'𓆓',k:'𓎡',l:'𓃭',m:'𓅓',n:'𓈖',o:'𓍯',p:'𓊪',q:'𓈎',r:'𓂋',s:'𓋴',t:'𓏏',u:'𓅱',v:'𓃀',w:'𓅱',x:'𓎡𓋴',y:'𓇋𓇋',z:'𓊃'};
+const nameGlyphs=n=>{const a=[...String(n).toLowerCase()].flatMap(c=>[...(M[c]||'')]).slice(0,12);return a.length?a:['𓋹']};
 
 const hex=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
 const unhex=h=>{if(!h)return '';if(!/^([0-9a-f]{2})+$/.test(h))throw 0;return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))))};
-const encode=d=>`c-${d.g}${d.w}${d.cart?1:0}-${hex(d.to.trim())}-${hex(d.from.trim())}`;
-const decode=h=>{const m=/^c-([0-6])([0-2])([01])-([0-9a-f]*)-([0-9a-f]*)$/.exec(h);if(!m)return null;try{return{g:+m[1],w:+m[2],cart:m[3]==='1',to:unhex(m[4]).slice(0,24),from:unhex(m[5]).slice(0,24)}}catch(e){return null}};
+const GK='0123456789abcde';
+const encode=d=>`c-${GK[d.g]}${d.w}${(d.cart?1:0)+(d.fem?2:0)}-${hex(d.to.trim())}-${hex(d.from.trim())}`;
+const decode=h=>{const m=/^c-([0-9a-e])([0-2])([0-3])-([0-9a-f]*)-([0-9a-f]*)$/.exec(h);if(!m)return null;try{const x=+m[3];return{g:GK.indexOf(m[1]),w:+m[2],cart:!!(x&1),fem:!!(x&2),to:unhex(m[4]).slice(0,24),from:unhex(m[5]).slice(0,24)}}catch(e){return null}};
 
 /* ---------- Огоньки (приглушённые, цвета пигмента) ---------- */
 const fx=(()=>{
@@ -608,28 +644,33 @@ const theme=g=>{const r=document.documentElement.style;r.setProperty('--acc',G[g
 const flash=()=>{const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
 
 /* ---------- Конструктор ---------- */
-let S={g:0,w:0,to:'Маша',from:'Аня',cart:true,step:0};
+let S={g:0,w:0,to:'Маша',from:'Аня',cart:true,fem:true,step:0};
 window.claude?.hot?.snapshot?.(()=>S);
 
-const drawCar=()=>{$('car').innerHTML=G.map((g,i)=>`<button class="gc" data-g="${i}" aria-pressed="${i===S.g}" aria-label="${g.n}"><img src="${P}t-${g.id}.webp" alt=""></button>`).join('')};
-const markCar=()=>{$('car').querySelectorAll('.gc').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.g));$('gname').textContent=G[S.g].n;$('gdom').textContent=G[S.g].dom;theme(S.g);if(S.step===1)$('next').textContent=`Выбрать: ${G[S.g].n}`};
-const pickGod=i=>{hap('sel');S.g=(i+G.length)%G.length;passI=S.g;S.w=0;markCar();scLock=Date.now()+700;const b=$('car').children[S.g];b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});const[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(S.g)};
+const carB=g=>$('car').querySelector(`[data-g="${g}"]`);const stepG=(g,k)=>{const n=ORDER.length,p=ORDER.indexOf(g);return ORDER[((p+k)%n+n)%n]};
+const drawCar=()=>{$('car').innerHTML=ORDER.map(i=>[G[i],i]).map(([g,i])=>`<button class="gc" data-g="${i}" aria-pressed="${i===S.g}" aria-label="${gname(g)}"><img src="${P}t-${g.id}.webp" alt=""></button>`).join('')};
+const markCar=()=>{$('car').querySelectorAll('.gc').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.g));$('gname').textContent=gname(G[S.g]);$('gdom').textContent=G[S.g].dom;theme(S.g);if(S.step===1)$('next').textContent=`Выбрать: ${gname(G[S.g])}`};
+const pickGod=i=>{hap('sel');S.g=i;passI=S.g;S.w=0;markCar();scLock=Date.now()+700;const b=carB(S.g);b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});const[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(S.g)};
 $('car').addEventListener('click',e=>{const b=e.target.closest('.gc');if(b&&+b.dataset.g!==S.g)pickGod(+b.dataset.g)});
 let scT=0,scLock=0;
-const centered=()=>{const c=$('car'),r=c.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;[...c.children].forEach((b,i)=>{const q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-mid);if(d<bd){bd=d;best=i}});return best};
+const centered=()=>{const c=$('car'),r=c.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;[...c.children].forEach((b,i)=>{const q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-mid);if(d<bd){bd=d;best=+b.dataset.g}});return best};
 let passI=-1,passRaf=0;
-$('car').addEventListener('scroll',()=>{if(S.step!==1||Date.now()<scLock)return;if(!passRaf)passRaf=requestAnimationFrame(()=>{passRaf=0;const i=centered();if(i!==passI){passI=i;snd.pass(i)}});clearTimeout(scT);scT=setTimeout(()=>{const i=centered();passI=i;if(i!==S.g){S.g=i;S.w=0;markCar();const b=$('car').children[i],[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(i)}},140)},{passive:true});
-$('pv').addEventListener('click',()=>pickGod(S.g-1));
-$('nx').addEventListener('click',()=>pickGod(S.g+1));
-$('car').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pickGod(S.g+1)}if(e.key==='ArrowLeft'){e.preventDefault();pickGod(S.g-1)}});
+$('car').addEventListener('scroll',()=>{if(S.step!==1||Date.now()<scLock)return;if(!passRaf)passRaf=requestAnimationFrame(()=>{passRaf=0;const i=centered();if(i!==passI){passI=i;snd.pass(i)}});clearTimeout(scT);scT=setTimeout(()=>{const i=centered();passI=i;if(i!==S.g){S.g=i;S.w=0;markCar();const b=carB(i),[cx,cy]=ctr(b);fx.burst(cx,cy,24,3.5);snd.sig(i)}},140)},{passive:true});
+$('pv').addEventListener('click',()=>pickGod(stepG(S.g,-1)));
+$('nx').addEventListener('click',()=>pickGod(stepG(S.g,1)));
+$('car').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pickGod(stepG(S.g,1))}if(e.key==='ArrowLeft'){e.preventDefault();pickGod(stepG(S.g,-1))}});
 
-const drawWishes=()=>{const g=G[S.g];$('wtitle').textContent=`Что пожелает ${g.n}?`;$('wfor').textContent=`Послание для: ${S.to.trim()} · от: ${S.from.trim()}`;$('wishes').innerHTML=g.w.map((w,i)=>`<button class="wc" data-w="${i}" aria-pressed="${i===S.w}">${esc(w[0])}<i>${F[w[1]].tr} · ${F[w[1]].ru}</i></button>`).join('')};
+const drawWishes=()=>{const g=G[S.g];$('wtitle').textContent=`Что пожелает ${g.n}?`;$('wfor').textContent=`Послание для: ${S.to.trim()} · от: ${S.from.trim()}`;$('wishes').innerHTML=g.w.map((w,i)=>`<button class="wc" data-w="${i}" aria-pressed="${i===S.w}">${esc(wishText(g,i,S.fem))}</button>`).join('')};
 $('wishes').addEventListener('click',e=>{const b=e.target.closest('.wc');if(!b)return;S.w=+b.dataset.w;$('wishes').querySelectorAll('.wc').forEach((x,i)=>x.setAttribute('aria-pressed',i===S.w));const r=b.getBoundingClientRect();fx.burst(r.left+24,r.top+r.height/2,16,3);snd.tap()});
 
 let lastBC='';
 const drawBC=sp=>{const a=nameGlyphs(S.to),k=a.join('');if(k===lastBC)return;const keep=lastBC&&k.startsWith(lastBC)?[...lastBC].length:0;lastBC=k;$('bc').innerHTML=a.map((c,i)=>`<span style="animation-delay:${i<keep?'-1s':((i-keep)*.08).toFixed(2)+'s'}">${c}</span>`).join('');if(sp){const r=$('bc').getBoundingClientRect();for(let i=0;i<8;i++)fx.spark(r.right-20,r.top+Math.random()*r.height)}};
 const canGo=()=>!(S.step===2&&!S.from.trim())&&!(S.step===3&&!S.to.trim());
-$('to').addEventListener('input',e=>{S.to=e.target.value;drawBC(true);$('next').disabled=!canGo()});
+const MALE_A=new Set('никита илья фома лука кузьма савва миша дима лёша леша паша гоша вова ваня петя коля толя федя серёжа сережа гриша лёва лева слава вася юра костя митя сеня стёпа степа тёма тема жора боря гена рома тима женя саша валя'.split(' '));
+const guessFem=n=>{const w=String(n).trim().toLowerCase().split(/\s+/)[0]||'';if(!w)return S.fem;if(MALE_A.has(w))return w==='саша'||w==='женя'||w==='валя'?S.fem:false;if(['любовь','нинель','адель','асель','юдифь'].includes(w))return true;return /[ая]$/.test(w)||/^[a-z]+a$/.test(w)};
+let sexSet=false;const markSex=()=>document.querySelectorAll('.sx').forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.f===1)===S.fem));
+document.querySelector('.sex').addEventListener('click',e=>{const b=e.target.closest('.sx');if(!b)return;S.fem=b.dataset.f==='1';sexSet=true;markSex();snd.tap()});
+$('to').addEventListener('input',e=>{S.to=e.target.value;if(!sexSet){S.fem=guessFem(S.to);markSex()}drawBC(true);$('next').disabled=!canGo()});
 $('from').addEventListener('input',e=>{S.from=e.target.value;$('next').disabled=!canGo()});
 ['to','from'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&canGo()){e.preventDefault();go(S.step+1,true)}}));
 $('cart').addEventListener('change',e=>{S.cart=e.target.checked;$('bc').parentElement.style.opacity=S.cart?1:.35});
@@ -643,10 +684,10 @@ const NEXT=['','','Дальше','Дальше','Запечатать посла
 const FEM={'Хатхор':1,'Исида':1,'Рененутет':1};
 const go=(s,anim)=>{S.step=s;document.querySelectorAll('.pane').forEach(p=>p.hidden=+p.dataset.s!==s);
   $('prog').hidden=s===0;$('prog').querySelectorAll('li').forEach((li,i)=>{li.className=i===s-1?'on':i<s-1?'done':''});
-  $('nav').hidden=s===0||s===5;$('next').textContent=s===1?`Выбрать: ${G[S.g].n}`:NEXT[s];$('next').disabled=!canGo();
+  $('nav').hidden=s===0||s===5;$('next').textContent=s===1?`Выбрать: ${gname(G[S.g])}`:NEXT[s];$('next').disabled=!canGo();
   document.querySelectorAll('.ava').forEach(a=>{a.src=`${P}t-${G[S.g].id}.webp`;a.alt=G[S.g].n});
-  const n=G[S.g].n,fm=FEM[n];$('fsub').textContent=`${n} ${fm?'должна':'должен'} знать, кто ${fm?'её':'его'} призывает.`;
-  if(s===1)requestAnimationFrame(()=>$('car').children[S.g]?.scrollIntoView({inline:'center',block:'nearest'}));
+  const n=G[S.g].n,fm=G[S.g].f;$('fsub').textContent=`${n} ${fm?'должна':'должен'} знать, кто ${fm?'её':'его'} призывает.`;
+  if(s===1)requestAnimationFrame(()=>carB(S.g)?.scrollIntoView({inline:'center',block:'nearest'}));
   if(s===2||s===3){const inp=$(s===2?'from':'to');setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},400)}
   if(s===3){lastBC='';drawBC(false)}
   if(s===4)drawWishes();
@@ -660,7 +701,7 @@ $('begin').addEventListener('click',()=>{const[cx,cy]=ctr($('begin'));fx.burst(c
 const payable=()=>inTG&&TGCFG.api&&S.cart;
 let paying=false;
 const payThenSeal=async()=>{if(paying)return;paying=true;const err=$('payerr');err.hidden=true;$('next').disabled=true;
-  try{const r=await fetch(TGCFG.api+'/api/invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,code:encode(S),product:'premium'})});
+  try{const r=await fetch(TGCFG.api+'/api/invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,code:encode(S).replace(/^c-([0-9a-e])([0-2])([0-3])/,(m,g,w,x)=>`c-${/[0-6]/.test(g)?g:'0'}${w}${+x&1}`),product:'premium'})});
     const j=await r.json();if(!j.link)throw new Error(j.error||'no link');
     TG.openInvoice(j.link,st=>{paying=false;$('next').disabled=false;
       if(st==='paid'){go(5,true)}
@@ -675,7 +716,7 @@ $('open').addEventListener('click',()=>{location.hash=encode(S)});
 $('tgshare').addEventListener('click',()=>{const l=linkOf(encode(S));const t=`${S.to.trim()}, тебе послание от ${G[S.g].gen} 𓋹 Сломай печать:`;TG.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(l)}&text=${encodeURIComponent(t)}`)});
 
 /* ---------- Открытка ---------- */
-const revealHTML=d=>{const g=G[d.g],wi=g.w[d.w],f=F[wi[1]];return `<div class="reveal">
+const revealHTML=d=>{const g=G[d.g];return `<div class="reveal">
 <div class="portrait" id="por"><img src="${P}${g.id}.webp" alt="${esc(g.n)}"></div>
 <div class="speech">
 <p class="wh rv">${esc(g.n)} передаёт послание</p>
@@ -683,8 +724,8 @@ const revealHTML=d=>{const g=G[d.g],wi=g.w[d.w],f=F[wi[1]];return `<div class="r
 <p class="tr rv">${inscrTr(d)}</p>
 <p class="tru rv">${esc(inscrRu(d))}</p>
 <h2 class="rv">${esc(d.to||'Друг')}, с Новым годом!</h2>
-<p class="wish rv">${esc(wi[0])}</p>
-${d.cart?`<div class="cartw rv"><div class="cart hg">${nameGlyphs(d.to).map(c=>`<span>${c}</span>`).join('')}</div><small>Твоё имя, записанное иероглифами</small></div>`:''}
+<p class="wish rv">${esc(wishText(g,d.w,d.fem))}</p>
+
 <p class="sig rv">С любовью, ${esc(d.from||'друг')}</p>
 </div><button class="cta rv" id="mine">Хочу так же поздравить своих</button></div>`};
 const stagger=(root,t0)=>{let t=t0;root.querySelectorAll('.rv,.cart span,.spellh .q').forEach(el=>{el.style.setProperty('--d',t.toFixed(2)+'s');t+=el.matches('.q')?.5:el.matches('span')?.15:.42});return t};
@@ -695,7 +736,7 @@ let D=null,busy=false;
 const showCard=d=>{D=d;busy=false;theme(d.g);$('make').hidden=true;$('card').hidden=false;$('snd').hidden=false;$('sealed').hidden=false;$('spell').hidden=true;$('rev').hidden=true;$('seal').classList.remove('crack');$('sfrom').textContent=`Отправитель: ${d.from||'друг'} · по поручению ${G[d.g].gen}`;fx.flies(ST==='gold'?55:22);const im=new Image();im.src=`${P}${G[d.g].id}.webp`};
 $('hintbtn').addEventListener('click',()=>$('seal').click());
 $('seal').addEventListener('click',async()=>{
-  if(!D||busy)return;busy=true;const f=F[G[D.g].w[D.w][1]];
+  if(!D||busy)return;busy=true;
   snd.seal(D.g);$('seal').classList.add('crack');{const[cx,cy]=ctr($('seal'));fx.burst(cx,cy,70,7)}
   await wait(700);flash();
   $('sealed').hidden=true;const sp=$('spell');sp.classList.remove('go','out');sp.hidden=false;
@@ -719,7 +760,7 @@ if(inTG){try{TG.ready();TG.expand();TG.setHeaderColor?.('#03050f');TG.setBackgro
   if(TGCFG.bot){$('tgshare').hidden=false;$('open').hidden=true}
   if(TGCFG.api)$('premPrice').innerHTML=`Премиум<br>${TGCFG.price} ⭐`;
   document.documentElement.classList.add('tg')}
-const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;$('cart').checked=S.cart;drawCar();markCar();go(S.step||0);route()};
+const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route()};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
