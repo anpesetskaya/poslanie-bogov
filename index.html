@@ -361,6 +361,8 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 /* фон: приглушённый */
 [data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 35%,rgba(2,4,14,.45),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-tall.webp) center bottom/cover no-repeat,#03050f}
 @media(min-aspect-ratio:1/1){[data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 40%,rgba(2,4,14,.4),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-wide.webp) center/cover no-repeat,#03050f}}
+/* премиум вне Телеграма — ссылка на бота */
+.prem.ext input{display:none}.prem.ext{justify-content:space-between}.prem.ext em{color:var(--acc)}
 /* обращение: ей / ему */
 .sex{display:flex;gap:8px;justify-content:center;margin:12px auto 0}
 .sx{font:600 16px Manrope,system-ui,sans-serif;padding:8px 22px;border-radius:999px;cursor:pointer;background:rgba(8,10,22,.55);color:color-mix(in srgb,var(--acc) 85%,#fff);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);transition:border-color .2s,box-shadow .2s,background .2s}
@@ -761,7 +763,11 @@ if(inTG){try{TG.ready();TG.expand();TG.setHeaderColor?.('#03050f');TG.setBackgro
   if(TGCFG.bot){$('tgshare').hidden=false;$('open').hidden=true}
   if(TGCFG.api)$('premPrice').innerHTML=`Премиум<br>${TGCFG.price} ⭐`;
   document.documentElement.classList.add('tg')}
-const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route()};
+else{/* на сайте премиума нет — ведём в Телеграм-бота */
+  S.cart=false;const pl=document.querySelector('.prem');pl.classList.add('ext');$('cart').checked=false;$('bc').parentElement.style.opacity=.35;
+  pl.querySelector('span').textContent='Вписать имя иероглифами';$('premPrice').innerHTML=`в&nbsp;Телеграме<br>${TGCFG.price}&nbsp;⭐&nbsp;→`;
+  pl.addEventListener('click',e=>{e.preventDefault();window.open(`https://t.me/${TGCFG.bot}`,'_blank')});}
+const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route()};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
