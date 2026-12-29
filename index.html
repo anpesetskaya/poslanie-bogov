@@ -282,7 +282,7 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
   <div class="stage" id="rev" hidden></div>
 </section>
 <div class="flash" id="flash"></div>
-<div class="tools"><button class="sty" id="sty" title="Только для разработки">Мистика</button><button class="snd" id="snd" aria-pressed="true" aria-label="Звук включён"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="tools"><button class="sty" id="sty" hidden title="Только для разработки">Мистика</button><button class="snd" id="snd" aria-pressed="true" aria-label="Звук включён"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 
 <style>
 /* округлые кнопки */
@@ -361,6 +361,7 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 /* фон: приглушённый */
 [data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 35%,rgba(2,4,14,.45),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-tall.webp) center bottom/cover no-repeat,#03050f}
 @media(min-aspect-ratio:1/1){[data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 40%,rgba(2,4,14,.4),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-wide.webp) center/cover no-repeat,#03050f}}
+.sty[hidden]{display:none!important}
 /* премиум вне Телеграма — ссылка на бота */
 .prem.ext input{display:none}.prem.ext{justify-content:space-between}.prem.ext em{color:var(--acc)}
 /* обращение: ей / ему */
@@ -636,7 +637,7 @@ const snd=(()=>{
   }})();
 $('snd').addEventListener('click',()=>{const o=snd.toggle();$('snd').setAttribute('aria-pressed',o);$('snd').setAttribute('aria-label',o?'Звук включён':'Звук выключен');if(o)snd.tap()});
 
-let ST='gold';try{ST=localStorage.getItem('egStyle')||'gold'}catch(e){}
+let ST='gold';try{localStorage.removeItem('egStyle')}catch(e){}
 let P='img/'+ST+'/';
 const STN={gold:'Мистика',tomb:'Роспись'};
 const applyStyle=()=>{P='img/'+ST+'/';document.documentElement.dataset.style=ST;$('sty').textContent=STN[ST];fx.flies(!$('card').hidden?(ST==='gold'?55:22):(ST==='gold'?40:16));document.querySelectorAll('.a-seal').forEach(i=>i.src=P+'seal.webp');document.querySelectorAll('.a-scroll').forEach(i=>i.src=P+'scroll.webp')};
