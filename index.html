@@ -476,7 +476,7 @@ let startParam=inTG?(TG.initDataUnsafe?.start_param||''):'';
 /* тестовый режим для своих: ссылка с t-<секрет> включает премиум без оплаты на этом устройстве, t-off выключает */
 const h32=t=>{let h=5381;for(const c of t)h=(Math.imul(h,33)^c.charCodeAt(0))>>>0;return h};
 let TEST=false;try{TEST=localStorage.getItem('egTest')==='1'}catch(e){}
-(()=>{const p=location.hash.slice(1)||startParam;if(!/^t-/.test(p))return;
+(()=>{const p=(location.hash.startsWith('#t-')?location.hash.slice(1):'')||startParam;if(!/^t-/.test(p))return;
   if(p==='t-off'){TEST=false;try{localStorage.removeItem('egTest')}catch(e){}}
   else if(h32(p.slice(2))===156738896){TEST=true;try{localStorage.setItem('egTest','1')}catch(e){}}
   if(location.hash.startsWith('#t-'))history.replaceState(null,'',location.pathname+location.search);startParam=''})();
@@ -795,7 +795,7 @@ $('seal').addEventListener('click',async()=>{
 });
 $('rev').addEventListener('click',e=>{if(e.target.id==='mine'){history.replaceState(null,'',location.pathname+location.search);route();go(0)}});
 
-const route=()=>{const d=decode(location.hash.slice(1)||startParam);startParam='';if(d){showCard(d)}else{$('card').hidden=true;$('make').hidden=false;$('snd').hidden=false;theme(S.g);fx.flies(ST==='gold'?40:16)}};
+const route=()=>{const hh=location.hash.slice(1);const d=decode(/^c-/.test(hh)?hh:(startParam||hh));startParam='';if(d){showCard(d)}else{$('card').hidden=true;$('make').hidden=false;$('snd').hidden=false;theme(S.g);fx.flies(ST==='gold'?40:16)}};
 addEventListener('hashchange',route);
 const away=()=>{const y=$('card').hidden?scrollY:$('card').scrollTop;document.querySelector('.tools').classList.toggle('away',y>40)};addEventListener('scroll',away,{passive:true});$('card').addEventListener('scroll',away,{passive:true});addEventListener('hashchange',()=>setTimeout(away,50));
 
