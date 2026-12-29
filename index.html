@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Послание от древних богов</title>
 <meta name="claude:search" content="Пошаговый конструктор новогодних поздравлений от древнеегипетских богов в стиле росписей гробниц: интро, выбор бога, от кого, кому, пожелание, печать. Получатель ломает глиняную печать, иероглифы прорисовываются под звуки арфы, систра и флейты, появляется бог на стеле и поздравление на папирусе с именем в картуше. Плоские минеральные пигменты, звёздный потолок гробницы.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -19,7 +19,8 @@
 <link rel="preload" as="image" href="img/gold/bg-tall.webp">
 <style>
 :root{color-scheme:dark;--acc:#d9a441;--dk:#3a2c14;--deep:#141a2c;--ink:#1d1812;--cream:#efe3c8;--plaster:#e6d7b4;--mut:#b9b29c;--red:#a9452f;--blue:#3f5f96;--green:#5f8a68}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;font-variant-numeric:lining-nums}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--deep);color:var(--cream);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -160,6 +161,12 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
 .sm.g{background:var(--acc);color:var(--ink)}
 .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .lnote{font-size:13px;color:#8d8a7c;margin-top:10px}
+.more{margin-top:14px}
+.sent{margin:16px auto 0;max-width:420px;text-align:left;border-top:1px solid rgba(201,162,74,.3);padding-top:10px}
+.sent h3{font-size:13px;font-weight:600;color:#8d8a7c;margin:0 0 6px;text-align:center}
+.sent .sr{display:flex;align-items:center;gap:8px;padding:5px 0}
+.sent .sr span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sent .sr .sm{padding:6px 12px;font-size:13px}
 </style>
 <section id="make">
   <header class="mh">
@@ -207,6 +214,9 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
       <div class="lrow"><input type="text" id="link" readonly aria-label="Ссылка на послание"><button class="sm g" id="copy">Копировать</button></div>
       <button class="next big" id="tgshare" hidden>Отправить в Telegram</button>
       <p class="lnote" id="payerr" hidden></p>
+      <button class="next big more" id="more">Ещё одному человеку</button>
+      <p class="lnote" id="morenote">Тот же бог и пожелание, меняете только имя.</p>
+      <div class="sent" id="sent" hidden></div>
       <div class="acts"><button class="sm" id="open">Открыть как получатель</button><button class="sm" id="again">Новое послание</button></div>
       <p class="lnote">Ссылка открывается у всех, кому вы её отправите.</p>
     </div>
@@ -705,7 +715,7 @@ $('cart').addEventListener('change',e=>{S.cart=e.target.checked;$('bc').parentEl
 
 const sealIt=async()=>{const se=$('se');se.classList.remove('drop');void se.offsetWidth;se.classList.add('drop');
   $('dsub').textContent=`${S.to.trim()} получит послание ${G[S.g].gen}. Отправьте ссылку в личные сообщения.`;
-  $('link').value=linkOf(encode(S));$('copy').textContent='Копировать';hap('heavy');
+  $('link').value=linkOf(encode(S));$('copy').textContent='Копировать';hap('heavy');addSent();
   await wait(480);const[cx,cy]=ctr(se);fx.burst(cx,cy,70,6);flash();snd.stamp(S.g)};
 
 const NEXT=['','','Дальше','Дальше','Запечатать послание',''];
@@ -738,7 +748,13 @@ const payThenSeal=async()=>{if(paying)return;paying=true;const err=$('payerr');e
   catch(e){paying=false;$('next').disabled=false;TG.showAlert?.('Не получилось открыть оплату. Попробуйте ещё раз через минуту.')}};
 $('next').addEventListener('click',()=>{if(!(S.step<5&&canGo()))return;if(S.step===4&&payable()){payThenSeal();return}go(S.step+1,true)});
 $('back').addEventListener('click',()=>{if(S.step>0)go(S.step-1)});
-$('again').addEventListener('click',()=>go(0));
+$('again').addEventListener('click',()=>{SENT.length=0;drawSent();go(0)});
+let SENT=[];
+const drawSent=()=>{const el=$('sent');const prev=SENT.slice(0,-1);el.hidden=!prev.length;if(!prev.length){el.innerHTML='';return}
+  el.innerHTML='<h3>Уже запечатано</h3>'+prev.map((x,i)=>`<div class="sr"><span>${esc(x.to)}</span><button class="sm" data-i="${i}">Копировать</button></div>`).join('')};
+const addSent=()=>{const l=$('link').value;if(SENT.length&&SENT[SENT.length-1].link===l)return;SENT.push({to:S.to.trim(),link:l});drawSent()};
+$('sent').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=SENT[+b.dataset.i];try{await navigator.clipboard.writeText(x.link);b.textContent='Скопировано'}catch(err){TG?.showAlert?.(x.link)}});
+$('more').addEventListener('click',()=>{S.to='';$('to').value='';sexSet=false;go(3,true)});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('link').value);$('copy').textContent='Скопировано'}catch(e){$('link').select();$('copy').textContent='Выделено'}});
 $('open').addEventListener('click',()=>{location.hash=encode(S)});
 $('tgshare').addEventListener('click',()=>{const l=linkOf(encode(S));const t=`${S.to.trim()}, тебе послание от ${G[S.g].gen} 𓋹 Сломай печать:`;TG.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(l)}&text=${encodeURIComponent(t)}`)});
@@ -800,7 +816,8 @@ if(TEST){$('sty').hidden=false;$('premPrice').innerHTML='Тест<br>беспл�
   el.addEventListener('pointerdown',e=>{down=Date.now();taps=taps.filter(x=>down-x<3000);if(taps.length>=4){clearTimeout(tm);tm=setTimeout(fire,1500)}});
   const up=()=>{if(tm){clearTimeout(tm);tm=null}if(Date.now()-down<350)taps.push(down)};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',()=>{if(tm){clearTimeout(tm);tm=null}});
-  el.addEventListener('contextmenu',e=>e.preventDefault());})();
+  el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('dblclick',e=>e.preventDefault());
+  el.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});})();
 const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG&&!TEST)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route()};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 }
