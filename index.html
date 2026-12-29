@@ -167,6 +167,8 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
 .sent .sr{display:flex;align-items:center;gap:8px;padding:5px 0}
 .sent .sr span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sent .sr .sm{padding:6px 12px;font-size:13px}
+.sent small{color:#8d8a7c;font-size:12px}
+#sent0{margin-top:26px;width:100%}
 </style>
 <section id="make">
   <header class="mh">
@@ -179,6 +181,7 @@ input[type=text]{font:inherit;font-size:18px;padding:13px 16px;border-radius:6px
       <h2>Решили поздравить кого&#8209;то по&#8209;настоящему?</h2>
       <p class="sub">Древние боги Египта передадут ваше послание лично. Получатель сломает печать, увидит, как проступают иероглифы, и бог сам поздравит его с Новым годом.</p>
       <button class="next big" id="begin">Призвать богов</button>
+      <div class="sent" id="sent0" hidden></div>
     </div>
     <div class="pane" data-s="1" hidden>
       <h2>Кто из богов передаст послание?</h2>
@@ -748,12 +751,18 @@ const payThenSeal=async()=>{if(paying)return;paying=true;const err=$('payerr');e
   catch(e){paying=false;$('next').disabled=false;TG.showAlert?.('Не получилось открыть оплату. Попробуйте ещё раз через минуту.')}};
 $('next').addEventListener('click',()=>{if(!(S.step<5&&canGo()))return;if(S.step===4&&payable()){payThenSeal();return}go(S.step+1,true)});
 $('back').addEventListener('click',()=>{if(S.step>0)go(S.step-1)});
-$('again').addEventListener('click',()=>{SENT.length=0;drawSent();go(0)});
-let SENT=[];
-const drawSent=()=>{const el=$('sent');const prev=SENT.slice(0,-1);el.hidden=!prev.length;if(!prev.length){el.innerHTML='';return}
-  el.innerHTML='<h3>Уже запечатано</h3>'+prev.map((x,i)=>`<div class="sr"><span>${esc(x.to)}</span><button class="sm" data-i="${i}">Копировать</button></div>`).join('')};
-const addSent=()=>{const l=$('link').value;if(SENT.length&&SENT[SENT.length-1].link===l)return;SENT.push({to:S.to.trim(),link:l});drawSent()};
-$('sent').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=SENT[+b.dataset.i];try{await navigator.clipboard.writeText(x.link);b.textContent='Скопировано'}catch(err){TG?.showAlert?.(x.link)}});
+$('again').addEventListener('click',()=>{go(0);drawSent()});
+let HIST=[];try{HIST=JSON.parse(localStorage.getItem('egSent')||'[]').filter(c=>typeof c==='string'&&decode(c))}catch(e){}
+const saveHist=()=>{HIST=HIST.slice(-40);const v=JSON.stringify(HIST);try{localStorage.setItem('egSent',v)}catch(e){}try{TG&&TG.CloudStorage&&TG.CloudStorage.setItem('sent',v,()=>{})}catch(e){}};
+const rowHtml=c=>{const d=decode(c);return `<div class="sr"><span>${esc(d.to)} <small>· ${esc(gname(G[d.g]))}${d.cart?' · ⭐':''}</small></span><button class="sm" data-c="${c}" data-a="copy">Копировать</button>${inTG?`<button class="sm" data-c="${c}" data-a="send">Отправить</button>`:''}</div>`};
+const drawSent=()=>{const cur=S.step===5?encode(S):null;const a=HIST.filter(c=>c!==cur).reverse();
+  ['sent','sent0'].forEach(id=>{const el=$(id);if(!el)return;el.hidden=!a.length;el.innerHTML=a.length?'<h3>Ваши послания</h3>'+a.map(rowHtml).join(''):''})};
+const addSent=()=>{const c=encode(S);HIST=HIST.filter(x=>x!==c);HIST.push(c);saveHist();drawSent()};
+try{TG&&TG.CloudStorage&&TG.CloudStorage.getItem('sent',(err,v)=>{if(err||!v)return;try{const a=JSON.parse(v).filter(c=>typeof c==='string'&&decode(c));const m=[...a.filter(c=>!HIST.includes(c)),...HIST];if(m.length!==HIST.length){HIST=m;saveHist();drawSent()}}catch(e){}})}catch(e){}
+const onSentClick=async e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c,d=decode(c),l=linkOf(c);
+  if(b.dataset.a==='send'){TG.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(l)}&text=${encodeURIComponent(`${d.to}, тебе послание от ${G[d.g].gen} 𓋹 Сломай печать:`)}`);return}
+  try{await navigator.clipboard.writeText(l);b.textContent='Скопировано'}catch(err){TG&&TG.showAlert?TG.showAlert(l):prompt('Ссылка',l)}};
+$('sent').addEventListener('click',onSentClick);$('sent0').addEventListener('click',onSentClick);
 $('more').addEventListener('click',()=>{S.to='';$('to').value='';sexSet=false;go(3,true)});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('link').value);$('copy').textContent='Скопировано'}catch(e){$('link').select();$('copy').textContent='Выделено'}});
 $('open').addEventListener('click',()=>{location.hash=encode(S)});
@@ -818,7 +827,7 @@ if(TEST){$('sty').hidden=false;$('premPrice').innerHTML='Тест<br>беспл�
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',()=>{if(tm){clearTimeout(tm);tm=null}});
   el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('dblclick',e=>e.preventDefault());
   el.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});})();
-const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG&&!TEST)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route()};
+const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG&&!TEST)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route();drawSent()};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
