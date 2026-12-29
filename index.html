@@ -363,6 +363,8 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 @media(min-aspect-ratio:1/1){[data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 40%,rgba(2,4,14,.4),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-wide.webp) center/cover no-repeat,#03050f}}
 .sty[hidden]{display:none!important}
 /* тестовый режим */
+.devtoast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;padding:14px 22px;border-radius:999px;background:rgba(8,10,22,.92);border:1px solid var(--acc);color:#fff;font:600 15px Manrope,system-ui,sans-serif;box-shadow:var(--glow)}
+#prog{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .testtag{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:60;font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.12em;padding:4px 10px;border-radius:999px;background:#c0392b;color:#fff;pointer-events:none}
 /* премиум вне Телеграма — ссылка на бота */
 .prem.ext input{display:none}.prem.ext{justify-content:space-between}.prem.ext em{color:var(--acc)}
@@ -659,7 +661,7 @@ const snd=(()=>{
   }})();
 $('snd').addEventListener('click',()=>{const o=snd.toggle();$('snd').setAttribute('aria-pressed',o);$('snd').setAttribute('aria-label',o?'Звук включён':'Звук выключен');if(o)snd.tap()});
 
-let ST='gold';try{localStorage.removeItem('egStyle')}catch(e){}
+let ST='gold';try{if(TEST)ST=localStorage.getItem('egStyle')||'gold';else localStorage.removeItem('egStyle')}catch(e){}
 let P='img/'+ST+'/';
 const STN={gold:'Мистика',tomb:'Роспись'};
 const applyStyle=()=>{P='img/'+ST+'/';document.documentElement.dataset.style=ST;$('sty').textContent=STN[ST];fx.flies(!$('card').hidden?(ST==='gold'?55:22):(ST==='gold'?40:16));document.querySelectorAll('.a-seal').forEach(i=>i.src=P+'seal.webp');document.querySelectorAll('.a-scroll').forEach(i=>i.src=P+'scroll.webp')};
@@ -790,7 +792,15 @@ else if(!TEST){/* на сайте премиума нет — ведём в Те
   S.cart=false;const pl=document.querySelector('.prem');pl.classList.add('ext');$('cart').checked=false;$('bc').parentElement.style.opacity=.35;
   pl.querySelector('span').textContent='Вписать имя иероглифами';$('premPrice').innerHTML=`в&nbsp;Телеграме<br>${TGCFG.price}&nbsp;⭐&nbsp;→`;
   pl.addEventListener('click',e=>{e.preventDefault();window.open(`https://t.me/${TGCFG.bot}`,'_blank')});}
-if(TEST){$('premPrice').innerHTML='Тест<br>бесплатно';const b=document.createElement('div');b.className='testtag';b.textContent='ТЕСТ';document.body.appendChild(b)}
+if(TEST){$('sty').hidden=false;$('premPrice').innerHTML='Тест<br>бесплатно';const b=document.createElement('div');b.className='testtag';b.textContent='ТЕСТ';document.body.appendChild(b)}
+/* секретный жест: 4 быстрых нажатия на анхи вверху + пятое удержать 1,5 с — режим разработчика вкл/выкл */
+(()=>{const el=$('prog');let taps=[],tm=null,down=0;
+  const fire=()=>{tm=null;hap('heavy');const on=!TEST;try{on?localStorage.setItem('egTest','1'):(localStorage.removeItem('egTest'),localStorage.removeItem('egStyle'))}catch(e){}
+    const t=document.createElement('div');t.className='devtoast';t.textContent=on?'Режим разработчика включён':'Режим разработчика выключен';document.body.appendChild(t);setTimeout(()=>location.reload(),900)};
+  el.addEventListener('pointerdown',e=>{down=Date.now();taps=taps.filter(x=>down-x<3000);if(taps.length>=4){clearTimeout(tm);tm=setTimeout(fire,1500)}});
+  const up=()=>{if(tm){clearTimeout(tm);tm=null}if(Date.now()-down<350)taps.push(down)};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',()=>{if(tm){clearTimeout(tm);tm=null}});
+  el.addEventListener('contextmenu',e=>e.preventDefault());})();
 const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG&&!TEST)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route()};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 }
