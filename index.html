@@ -362,6 +362,8 @@ input[type=text]{border-radius:999px!important;padding-left:22px;padding-right:2
 [data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 35%,rgba(2,4,14,.45),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-tall.webp) center bottom/cover no-repeat,#03050f}
 @media(min-aspect-ratio:1/1){[data-style=gold] .bgf{background:radial-gradient(ellipse at 50% 40%,rgba(2,4,14,.4),rgba(2,4,14,.85) 80%),linear-gradient(rgba(2,4,14,.55),rgba(2,4,14,.35) 50%,rgba(2,4,14,.8)),url(img/gold/bg-wide.webp) center/cover no-repeat,#03050f}}
 .sty[hidden]{display:none!important}
+/* тестовый режим */
+.testtag{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:60;font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.12em;padding:4px 10px;border-radius:999px;background:#c0392b;color:#fff;pointer-events:none}
 /* премиум вне Телеграма — ссылка на бота */
 .prem.ext input{display:none}.prem.ext{justify-content:space-between}.prem.ext em{color:var(--acc)}
 /* обращение: ей / ему */
@@ -459,6 +461,13 @@ const TG=window.Telegram?.WebApp;const inTG=!!(TG&&TG.initData);
 const linkOf=code=>inTG&&TGCFG.bot?`https://t.me/${TGCFG.bot}${TGCFG.app?'/'+TGCFG.app:''}?startapp=${code}`:BASE+'#'+code;
 const hap=k=>{try{k==='sel'?TG.HapticFeedback.selectionChanged():TG.HapticFeedback.impactOccurred(k||'light')}catch(e){}};
 let startParam=inTG?(TG.initDataUnsafe?.start_param||''):'';
+/* тестовый режим для своих: ссылка с t-<секрет> включает премиум без оплаты на этом устройстве, t-off выключает */
+const h32=t=>{let h=5381;for(const c of t)h=(Math.imul(h,33)^c.charCodeAt(0))>>>0;return h};
+let TEST=false;try{TEST=localStorage.getItem('egTest')==='1'}catch(e){}
+(()=>{const p=location.hash.slice(1)||startParam;if(!/^t-/.test(p))return;
+  if(p==='t-off'){TEST=false;try{localStorage.removeItem('egTest')}catch(e){}}
+  else if(h32(p.slice(2))===156738896){TEST=true;try{localStorage.setItem('egTest','1')}catch(e){}}
+  if(location.hash.startsWith('#t-'))history.replaceState(null,'',location.pathname+location.search);startParam=''})();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
@@ -715,7 +724,7 @@ const go=(s,anim)=>{S.step=s;document.querySelectorAll('.pane').forEach(p=>p.hid
   if(s===4&&payable())$('next').textContent=`Запечатать · ${TGCFG.price} ⭐`;
   scrollTo(0,0)};
 $('begin').addEventListener('click',()=>{const[cx,cy]=ctr($('begin'));fx.burst(cx,cy,40,5);snd.sig(S.g);go(1,true)});
-const payable=()=>inTG&&TGCFG.api&&S.cart;
+const payable=()=>inTG&&TGCFG.api&&S.cart&&!TEST;
 let paying=false;
 const payThenSeal=async()=>{if(paying)return;paying=true;const err=$('payerr');err.hidden=true;$('next').disabled=true;
   try{const r=await fetch(TGCFG.api+'/api/invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,code:encode(S).replace(/^c-([0-9a-e])([0-2])([0-3])/,(m,g,w,x)=>`c-${/[0-6]/.test(g)?g:'0'}${w}${+x&1}`),product:'premium'})});
@@ -777,11 +786,12 @@ if(inTG){try{TG.ready();TG.expand();TG.setHeaderColor?.('#03050f');TG.setBackgro
   if(TGCFG.bot){$('tgshare').hidden=false;$('open').hidden=true}
   if(TGCFG.api)$('premPrice').innerHTML=`Премиум<br>${TGCFG.price} ⭐`;
   document.documentElement.classList.add('tg')}
-else{/* на сайте премиума нет — ведём в Телеграм-бота */
+else if(!TEST){/* на сайте премиума нет — ведём в Телеграм-бота */
   S.cart=false;const pl=document.querySelector('.prem');pl.classList.add('ext');$('cart').checked=false;$('bc').parentElement.style.opacity=.35;
   pl.querySelector('span').textContent='Вписать имя иероглифами';$('premPrice').innerHTML=`в&nbsp;Телеграме<br>${TGCFG.price}&nbsp;⭐&nbsp;→`;
   pl.addEventListener('click',e=>{e.preventDefault();window.open(`https://t.me/${TGCFG.bot}`,'_blank')});}
-const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route()};
+if(TEST){$('premPrice').innerHTML='Тест<br>бесплатно';const b=document.createElement('div');b.className='testtag';b.textContent='ТЕСТ';document.body.appendChild(b)}
+const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG&&!TEST)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route()};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
