@@ -716,7 +716,8 @@ $('from').addEventListener('input',e=>{S.from=e.target.value;$('next').disabled=
 ['to','from'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&canGo()){e.preventDefault();go(S.step+1,true)}}));
 $('cart').addEventListener('change',e=>{S.cart=e.target.checked;$('bc').parentElement.style.opacity=S.cart?1:.35});
 
-const sealIt=async()=>{const se=$('se');se.classList.remove('drop');void se.offsetWidth;se.classList.add('drop');
+const ping=ev=>{if(TEST)return;try{fetch(TGCFG.api+'/api/ev',{method:'POST',body:JSON.stringify({ev,initData:(TG&&TG.initData)||''}),keepalive:true}).catch(()=>{})}catch(e){}};
+const sealIt=async()=>{if(!S.cart)ping('free');const se=$('se');se.classList.remove('drop');void se.offsetWidth;se.classList.add('drop');
   $('dsub').textContent=`${S.to.trim()} получит послание ${G[S.g].gen}. Отправьте ссылку в личные сообщения.`;
   $('link').value=linkOf(encode(S));$('copy').textContent='Копировать';hap('heavy');addSent();
   await wait(480);const[cx,cy]=ctr(se);fx.burst(cx,cy,70,6);flash();snd.stamp(S.g)};
@@ -827,7 +828,7 @@ if(TEST){$('sty').hidden=false;$('premPrice').innerHTML='Тест<br>беспл�
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',()=>{if(tm){clearTimeout(tm);tm=null}});
   el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('dblclick',e=>e.preventDefault());
   el.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});})();
-const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG&&!TEST)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route();drawSent()};
+const start=data=>{if(data&&typeof data.g==='number'&&G[data.g])S={...S,...data};$('to').value=S.to;$('from').value=S.from;if(!inTG&&!TEST)S.cart=false;$('cart').checked=S.cart;markSex();drawCar();markCar();go(S.step||0);route();drawSent();ping($('card').hidden?'open':'recv')};
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
